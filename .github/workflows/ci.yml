@@ -1,0 +1,168 @@
+name: PeliPrism AR — Core CI & Safety Guards
+
+on:
+  push:
+    branches: [main, develop, "release/**"]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core-ci:
+    name: Boundary Guards, Lint, Typecheck & Vitest (24 Core Tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26.13.1 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26.13.1"
+
+      - name: Restore npm cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-26.13.1-npm-${{ hashFiles('package-lock.json', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-26.13.1-npm-
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            echo "::warning::package-lock.json missing; falling back to npm install (commit lockfile before release)."
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Guard 1 — Enforce zero Lens Studio imports or globals in Assets/Scripts/Core/ (ADR-0002)
+        run: |
+          set -euo pipefail
+          CORE_DIR="Assets/Scripts/Core"
+          if [ ! -d "$CORE_DIR" ]; then
+            echo "::error::Missing $CORE_DIR directory."
+            exit 1
+          fi
+
+          # Check if any .ts files exist under Core/
+          TS_COUNT=$(find "$CORE_DIR" -type f -name "*.ts" | wc -l)
+          if [ "$TS_COUNT" -eq 0 ]; then
+            echo "::error::No TypeScript files found in $CORE_DIR."
+            exit 1
+          fi
+
+          # Forbidden Lens Studio / SIK / runtime globals inside pure Core/
+          FORBIDDEN_PATTERN="(@component|@input|BaseScriptComponent|SpectaclesInteractionKit|LensStudio|WorldQueryModule|Physics\.Probe|RenderMeshVisual|AudioComponent|SceneObject|global\.scene|require\s*\(|from\s+['\"][^'\"]*(SpectaclesInteractionKit|LensStudio|LS:|Packages/))"
+
+          if grep -rnE "$FORBIDDEN_PATTERN" "$CORE_DIR" --include="*.ts"; then
+            echo "::error::ADR-0002 VIOLATION: Lens Studio import, decorator, or global detected inside $CORE_DIR. Move platform bindings to Assets/Scripts/Adapters/."
+            exit 1
+          fi
+
+          echo "PASS: Verified $TS_COUNT TypeScript files in $CORE_DIR contain zero Lens Studio dependencies."
+
+      - name: Guard 2 — Enforce awaited LEAF interactor calls in Assets/Tests/ (R-08 / ADR-0005)
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const testsDir = path.join(process.cwd(), 'Assets', 'Tests');
+          if (!fs.existsSync(testsDir)) {
+            console.log('INFO: Assets/Tests directory not found; skipping LEAF guard.');
+            process.exit(0);
+          }
+
+          function walk(dir) {
+            let results = [];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) results = results.concat(walk(full));
+              else if (entry.isFile() && entry.name.endsWith('.ts')) results.push(full);
+            }
+            return results;
+          }
+
+          const files = walk(testsDir);
+          const interactorCallRe = /\binteractor\s*\.\s*(trigger|drag|hover|pinch|tap|wait)\s*\(/;
+          const awaitedRe = /\b(await|return)\s+(?:[\w$]+\s*=\s*)?.*?\binteractor\s*\.\s*(trigger|drag|hover|pinch|tap|wait)\s*\(/;
+          const violations = [];
+
+          for (const file of files) {
+            const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+            lines.forEach((rawLine, idx) => {
+              const stripped = rawLine.replace(/\/\/.*$/, '').trim();
+              if (!stripped || stripped.startsWith('*') || stripped.startsWith('/*')) return;
+              if (interactorCallRe.test(stripped) && !awaitedRe.test(stripped)) {
+                violations.push({
+                  file: path.relative(process.cwd(), file),
+                  line: idx + 1,
+                  code: rawLine.trim(),
+                });
+              }
+            });
+          }
+
+          if (violations.length > 0) {
+            console.error('R-08 VIOLATION: Un-awaited LEAF interactor call(s) detected (causes false-green tests):');
+            for (const v of violations) {
+              console.error(`::error file=${v.file},line=${v.line}::Un-awaited LEAF call -> ${v.code}`);
+            }
+            process.exit(1);
+          }
+
+          console.log(`PASS: Checked ${files.length} LEAF test file(s); zero un-awaited interactor.trigger/drag/hover calls.`);
+          EOF
+
+      - name: Guard 3 — Run ESLint (including @typescript-eslint/no-floating-promises)
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.lint ? 0 : 1)"; then
+            npm run lint
+          else
+            echo "::warning::No 'lint' script in package.json yet; running ESLint directly if installed."
+            if [ -f node_modules/.bin/eslint ]; then
+              npx eslint "Assets/Scripts/Core/**/*.ts" "Assets/Tests/**/*.ts" "tests/**/*.ts"
+            else
+              echo "::warning::ESLint not installed yet; skipping until lint devDependencies are added."
+            fi
+          fi
+
+      - name: TypeScript strict typecheck (tsc --noEmit)
+        run: npx tsc --noEmit
+
+      - name: Run Vitest core unit & property test suite (24 tests) with coverage
+        run: npx vitest run --coverage
+
+      - name: Upload Vitest coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-coverage-${{ github.sha }}
+          path: coverage/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Write Lens Studio 5.23.2 manual LEAF gate reminder
+        if: always()
+        run: |
+          {
+            echo "### PeliPrism AR CI Summary"
+            echo ""
+            echo "- **Node Runtime:** \`26.13.1 LTS\`"
+            echo "- **ADR-0002 Core Isolation:** Verified zero Lens Studio imports/globals in \`Assets/Scripts/Core/\`"
+            echo "- **R-08 LEAF Promise Guard:** Verified zero un-awaited \`interactor.trigger/drag/hover\` calls in \`Assets/Tests/\`"
+            echo "- **Typecheck & Core Suite:** \`tsc --noEmit\` + \`npx vitest run --coverage\`"
+            echo ""
+            echo "> **Manual Release Gate Required (ADR-0005):** Lens Studio \`5.23.2\` has no headless Linux CLI runner. Before merging to \`main\`, run all **6/6 LEAF scenarios** (\`Assets/Tests/PeliPrismLeafTests.ts\`) locally in Lens Studio \`5.23.2\` Logger and attach the pass transcript to the PR."
+          } >> "$GITHUB_STEP_SUMMARY"

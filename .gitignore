@@ -1,0 +1,22 @@
+# Dependencies & test coverage
+node_modules/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Lens Studio cache, temp, and user workspace artifacts
+Cache/
+Entities/
+Workspaces/
+ProjectSettings/
+*.lsproj.user
+*.esproj.user
+*.tmp
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db

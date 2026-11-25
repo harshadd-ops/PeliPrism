@@ -1,0 +1,582 @@
+openapi: 3.1.0
+info:
+  title: PeliPrism AR — v1 Clinic Calibration & Telemetry Companion API
+  version: 1.0.0
+  summary: Opt-in v1 companion REST API (API-05..API-08) for PeliPrism AR clinical calibration, anonymized IRB telemetry, and DPDP/HIPAA consent & erasure.
+  description: |
+    **MVP Notice:** The PeliPrism AR hackathon MVP runs 100% on-device inside Snap Lens Studio 5.23.2 / SPECS 27 with zero HTTP calls and zero PHI.
+    This OpenAPI 3.1 specification defines the optional **v1 Production Clinical Companion API** (default local dev port `8787`, production hosted in GCP `asia-south1` Mumbai).
+    Safety-critical mobility alerts (`M-01`) NEVER depend on this API.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://127.0.0.1:8787
+    description: Local clinic calibration companion / development bridge
+  - url: https://api.peliprism.in
+    description: Production v1 Clinic Companion (GCP asia-south1 Mumbai, India data residency)
+tags:
+  - name: Health
+    description: Service liveness and schema version checks (API-05)
+  - name: Calibration
+    description: Clinician-prescribed optical tunnel & luminance profile sync (API-06, E-07)
+  - name: Telemetry
+    description: Opt-in anonymized IRB mobility session summaries (API-07, E-08)
+  - name: ConsentAndPrivacy
+    description: DPDP/HIPAA consent recording and 1-tap complete erasure (API-08, E-10)
+paths:
+  /v1/health:
+    get:
+      operationId: getHealth
+      summary: API-05 — Check companion API health and Core schema compatibility
+      tags:
+        - Health
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+        "503":
+          description: Database or dependency unhealthy
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+
+  /v1/profiles/{profileId}:
+    parameters:
+      - name: profileId
+        in: path
+        required: true
+        description: UUID v4 identifier of the CalibrationProfile (E-07)
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: getCalibrationProfile
+      summary: API-06a — Retrieve a clinician-prescribed CalibrationProfile (E-07)
+      tags:
+        - Calibration
+      security:
+        - bearerAuth:
+            - profile:read
+      responses:
+        "200":
+          description: Calibration profile retrieved
+          headers:
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalibrationProfileResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+    put:
+      operationId: upsertCalibrationProfile
+      summary: API-06b — Create or update a CalibrationProfile (E-07)
+      tags:
+        - Calibration
+      security:
+        - bearerAuth:
+            - profile:write
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CalibrationProfile"
+      responses:
+        "200":
+          description: Calibration profile persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalibrationProfileResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /v1/sessions/telemetry:
+    post:
+      operationId: uploadTelemetrySessionSummary
+      summary: API-07 — Upload an anonymized mobility session summary (E-08)
+      description: |
+        Accepts strictly numeric, pseudonymized session metrics from opt-in IRB/clinical mobility trials.
+        Raw camera frames, GPS coordinates, and direct identifiers are rejected (`additionalProperties: false`).
+      tags:
+        - Telemetry
+      security:
+        - bearerAuth:
+            - telemetry:write
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: UUID v4 idempotency key for 24-hour deduplication
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TelemetrySessionSummary"
+      responses:
+        "201":
+          description: Anonymized telemetry summary recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelemetryUploadReceipt"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Idempotency key conflict with different payload
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /v1/consent/acknowledge:
+    post:
+      operationId: acknowledgeClinicalConsent
+      summary: API-08a — Record versioned DPDP/HIPAA consent & supplemental-aid acknowledgement (E-10)
+      tags:
+        - ConsentAndPrivacy
+      security:
+        - bearerAuth:
+            - consent:write
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClinicalConsentRecord"
+      responses:
+        "201":
+          description: Clinical consent record stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClinicalConsentRecord"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          description: Supplemental-aid acknowledgement is mandatory (`supplementalAidAck` must be true)
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+  /v1/data/{subjectId}:
+    delete:
+      operationId: eraseSubjectData
+      summary: API-08b — Execute 1-tap complete erasure for a pseudonymized subject
+      description: |
+        Revokes active consent and cascadingly hard-deletes all CalibrationProfiles (E-07) and
+        TelemetrySessionSummaries (E-08) associated with `subjectId` per India DPDP Act 2023 Sec 12 & GDPR Art 17.
+      tags:
+        - ConsentAndPrivacy
+      security:
+        - bearerAuth:
+            - data:erase
+      parameters:
+        - name: subjectId
+          in: path
+          required: true
+          description: Pseudonymized subject identifier (never raw PII)
+          schema:
+            type: string
+            pattern: "^sub_[a-z0-9_]{6,48}$"
+      responses:
+        "200":
+          description: Subject data erased and consent revoked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErasureReceipt"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: OIDC / ABDM HPR ES256 JWT with granular scopes (`profile:read`, `profile:write`, `telemetry:write`, `consent:write`, `data:erase`).
+
+  responses:
+    BadRequest:
+      description: Invalid request syntax or schema constraint violation
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    Unauthorized:
+      description: Missing, expired, or invalid bearer JWT
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    Forbidden:
+      description: Insufficient scope or missing active ClinicalConsentRecord (E-10)
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    NotFound:
+      description: Requested resource does not exist
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    RateLimited:
+      description: Client exceeded rate limit quota
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - service
+        - version
+        - coreSchemaVersion
+        - region
+        - timestampIso
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+        service:
+          type: string
+          examples:
+            - peliprism-companion-api
+        version:
+          type: string
+          examples:
+            - 1.0.0
+        coreSchemaVersion:
+          type: string
+          examples:
+            - 1.0.0
+        region:
+          type: string
+          examples:
+            - asia-south1
+        timestampIso:
+          type: string
+          format: date-time
+
+    CalibrationProfile:
+      type: object
+      additionalProperties: false
+      description: Entity E-07 — Wearer optical tunnel preset, photophobia luminance cap, and stereo audio preferences.
+      required:
+        - profileId
+        - subjectId
+        - tunnelDiamDeg
+        - lightingProfile
+        - audioGain
+        - audioEnabled
+        - tunnelMaskEnabled
+        - updatedAtIso
+      properties:
+        profileId:
+          type: string
+          format: uuid
+        subjectId:
+          type: string
+          pattern: "^sub_[a-z0-9_]{6,48}$"
+          description: Pseudonymized wearer token (zero raw name/phone/Aadhaar)
+        tunnelDiamDeg:
+          type: integer
+          enum:
+            - 8
+            - 10
+            - 12
+            - 15
+          description: Prescribed visual tunnel diameter in degrees (MVP 8/10/12; v1 adds 15)
+        lightingProfile:
+          type: string
+          enum:
+            - DIM
+            - INDOOR
+            - OUTDOOR
+          description: Photophobia luminance cap (DIM <=30 cd/m2 gain 0.35; INDOOR <=120 cd/m2 gain 0.75; OUTDOOR <=600 cd/m2 gain 1.0)
+        audioGain:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+        audioEnabled:
+          type: boolean
+        tunnelMaskEnabled:
+          type: boolean
+          description: Simulated RP scotoma overlay (false for patients; toggleable for sighted evaluation)
+        prescribedByHprId:
+          type:
+            - string
+            - "null"
+          maxLength: 64
+          description: Optional ABDM Healthcare Professionals Registry (HPR) clinician identifier
+        updatedAtIso:
+          type: string
+          format: date-time
+
+    CalibrationProfileResponse:
+      allOf:
+        - $ref: "#/components/schemas/CalibrationProfile"
+        - type: object
+          required:
+            - focalZCm
+            - ringInsetRatio
+            - ringRadiusCm
+          properties:
+            focalZCm:
+              type: number
+              const: 110
+            ringInsetRatio:
+              type: number
+              const: 0.832
+            ringRadiusCm:
+              type: number
+              enum:
+                - 6.4
+                - 8.0
+                - 9.61
+                - 12.03
+              description: Computed Z=110 cm Horizon Ring radius matching PeliPrismConfig.ts
+
+    TelemetrySessionSummary:
+      type: object
+      additionalProperties: false
+      description: Aggregated Entity E-08 session metrics for opt-in IRB/clinical studies. Strictly zero PII, zero camera frames, zero GPS.
+      required:
+        - sessionId
+        - subjectId
+        - runtimeMode
+        - tunnelDiamDeg
+        - startedAtIso
+        - durationSec
+        - frameCount
+        - clearPathRatio
+        - peripheralCueCount
+        - hazardAcquiredCount
+        - trackingPausedCount
+        - minObservedTtcSec
+        - p95CoreStepCpuMs
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+        subjectId:
+          type: string
+          pattern: "^sub_[a-z0-9_]{6,48}$"
+        runtimeMode:
+          type: string
+          enum:
+            - PREVIEW_STANDIN
+            - HARDWARE_WORLD_QUERY
+        tunnelDiamDeg:
+          type: integer
+          enum:
+            - 8
+            - 10
+            - 12
+            - 15
+        startedAtIso:
+          type: string
+          format: date-time
+        durationSec:
+          type: number
+          minimum: 0.1
+          maximum: 28800
+        frameCount:
+          type: integer
+          minimum: 1
+        clearPathRatio:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+          description: Fraction of frames spent in zero-pixel State 0 CLEAR_PATH (target > 0.85)
+        peripheralCueCount:
+          type: integer
+          minimum: 0
+        hazardAcquiredCount:
+          type: integer
+          minimum: 0
+        trackingPausedCount:
+          type: integer
+          minimum: 0
+        minObservedTtcSec:
+          type: number
+          minimum: 0.0
+        p95CoreStepCpuMs:
+          type: number
+          minimum: 0.0
+          description: 95th percentile PeliPrismEngine.step() CPU duration in milliseconds (budget < 0.20 ms)
+
+    TelemetryUploadReceipt:
+      type: object
+      additionalProperties: false
+      required:
+        - sessionId
+        - accepted
+        - retainedUntilIso
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+        accepted:
+          type: boolean
+        retainedUntilIso:
+          type: string
+          format: date-time
+
+    ClinicalConsentRecord:
+      type: object
+      additionalProperties: false
+      description: Entity E-10 — Versioned informed consent & mandatory supplemental-aid acknowledgement (DPDP Act 2023 / HIPAA).
+      required:
+        - consentId
+        - subjectId
+        - consentVersion
+        - supplementalAidAck
+        - telemetryOptIn
+        - minorGuardianVerified
+        - consentedAtIso
+        - revokedAtIso
+      properties:
+        consentId:
+          type: string
+          format: uuid
+        subjectId:
+          type: string
+          pattern: "^sub_[a-z0-9_]{6,48}$"
+        consentVersion:
+          type: string
+          pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          examples:
+            - 1.0.0
+        supplementalAidAck:
+          type: boolean
+          description: Must be true — acknowledges PeliPrism AR supplements and never replaces a white cane, guide dog, or human guide.
+        telemetryOptIn:
+          type: boolean
+          description: Explicit opt-in for anonymized IRB mobility session uploads (API-07)
+        minorGuardianVerified:
+          type: boolean
+          description: Verifiable parental/guardian consent flag required for wearers under 18 per DPDP Act Sec 9
+        consentedAtIso:
+          type: string
+          format: date-time
+        revokedAtIso:
+          type:
+            - string
+            - "null"
+          format: date-time
+
+    ErasureReceipt:
+      type: object
+      additionalProperties: false
+      required:
+        - subjectId
+        - erasedProfiles
+        - erasedTelemetrySessions
+        - consentRevokedAtIso
+        - status
+      properties:
+        subjectId:
+          type: string
+        erasedProfiles:
+          type: integer
+          minimum: 0
+        erasedTelemetrySessions:
+          type: integer
+          minimum: 0
+        consentRevokedAtIso:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+            - ERASED
+
+    ProblemDetails:
+      type: object
+      additionalProperties: false
+      description: RFC 9457 Problem Details error payload
+      required:
+        - type
+        - title
+        - status
+        - detail
+      properties:
+        type:
+          type: string
+          format: uri
+          examples:
+            - https://api.peliprism.in/errors/validation-error
+        title:
+          type: string
+          examples:
+            - Validation Failed
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+        traceId:
+          type: string

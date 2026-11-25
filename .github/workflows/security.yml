@@ -1,0 +1,134 @@
+name: PeliPrism AR — Security, Secrets & Schema Checks
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly Monday 02:00 UTC (07:30 IST) dependency & static security sweep
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    name: Dependency Vulnerability Audit (npm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26.13.1 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26.13.1"
+
+      - name: Run npm audit (high/critical gate)
+        run: |
+          set -euo pipefail
+          if [ ! -f package-lock.json ]; then
+            echo "::warning::package-lock.json not found; generating ephemeral lockfile for audit."
+            npm install --package-lock-only --ignore-scripts --no-audit
+          fi
+          mkdir -p reports
+          npm audit --json > reports/npm-audit.json || true
+          npm audit --audit-level=high
+
+      - name: Upload npm audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-report-${{ github.sha }}
+          path: reports/npm-audit.json
+          retention-days: 30
+          if-no-files-found: warn
+
+  gitleaks:
+    name: Secret Scanning (Gitleaks + Hardcoded Credential Check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout full git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks secret scanner
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+
+      - name: Enforce zero committed .env files or raw cloud keys
+        run: |
+          set -euo pipefail
+          # Reject any tracked .env* files except .env.example
+          TRACKED_ENV=$(git ls-files | grep -E '(^|/)\.env(\.[^/]+)?$' | grep -vE '\.env\.example$' || true)
+          if [ -n "$TRACKED_ENV" ]; then
+            echo "::error::Committed .env file(s) detected: $TRACKED_ENV"
+            exit 1
+          fi
+
+          # Extra guard for Google/Gemini API keys and PEM private keys
+          if git grep -nE '(AIzaSy[0-9A-Za-z_-]{33}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' -- ':!docs/**' ':!*.md'; then
+            echo "::error::Potential raw API key or private key found in tracked source files."
+            exit 1
+          fi
+          echo "PASS: Zero committed .env files or raw credentials detected."
+
+  codeql:
+    name: CodeQL Static Analysis (TypeScript / JavaScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended,security-and-quality
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:javascript-typescript"
+
+  openapi-lint:
+    name: OpenAPI 3.1 Schema Lint (v1 Clinic Companion API)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26.13.1 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26.13.1"
+
+      - name: Lint api/openapi.yaml with Redocly CLI
+        run: |
+          set -euo pipefail
+          SPEC_PATH="api/openapi.yaml"
+          if [ ! -f "$SPEC_PATH" ]; then
+            echo "::error::Expected OpenAPI 3.1 specification at $SPEC_PATH (API-05 to API-08)."
+            exit 1
+          fi
+          npx --yes @redocly/cli@1.28.0 lint "$SPEC_PATH"
