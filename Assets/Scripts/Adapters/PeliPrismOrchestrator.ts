@@ -32,6 +32,9 @@ import type {
 import { StandInHazardSource } from "../StandIn/StandInHazardSource";
 import type { TunnelCourseStandIn } from "../StandIn/TunnelCourseStandIn";
 import type { TunnelMaskOverlay } from "../StandIn/TunnelMaskOverlay";
+import type { HorizonRingRenderer } from "./HorizonRingRenderer";
+import type { SpatialAudioCueAdapter } from "./SpatialAudioCueAdapter";
+import type { SikControlPillAdapter } from "./SikControlPillAdapter";
 
 const OBSTACLE_POOL_CAPACITY = 32;
 /** Teleport guard: ignore single-frame jumps > 200 cm so velocity never spikes on camera reset. */
@@ -93,6 +96,18 @@ export class PeliPrismOrchestrator
   @allowUndefined
   public tunnelMaskOverlay: TunnelMaskOverlay | undefined;
 
+  @input
+  @allowUndefined
+  public horizonRingRenderer: HorizonRingRenderer | undefined;
+
+  @input
+  @allowUndefined
+  public spatialAudioCueAdapter: SpatialAudioCueAdapter | undefined;
+
+  @input
+  @allowUndefined
+  public sikControlPillAdapter: SikControlPillAdapter | undefined;
+
   private readonly engine = new PeliPrismEngine("PREVIEW_STANDIN");
   private readonly telemetry = new TelemetryRingBuffer();
   private readonly obstaclePool: ObstacleSnapshot[] = createObstaclePool(
@@ -124,6 +139,24 @@ export class PeliPrismOrchestrator
 
     if (this.tunnelCourse !== undefined && this.hazardSource === null) {
       this.setHazardSource(new StandInHazardSource(this.tunnelCourse));
+    }
+
+    if (this.horizonRingRenderer !== undefined && this.ringRenderer === null) {
+      this.ringRenderer = this.horizonRingRenderer;
+      this.horizonRingRenderer.setLightingProfile(
+        this.engine.getLightingProfile(),
+      );
+    }
+
+    if (
+      this.spatialAudioCueAdapter !== undefined &&
+      this.audioSink === null
+    ) {
+      this.audioSink = this.spatialAudioCueAdapter;
+    }
+
+    if (this.sikControlPillAdapter !== undefined) {
+      this.sikControlPillAdapter.bindOrchestrator(this);
     }
 
     if (this.tunnelMaskOverlay !== undefined) {
@@ -174,6 +207,10 @@ export class PeliPrismOrchestrator
 
   public getMaskOverlay(): TunnelMaskOverlay | undefined {
     return this.tunnelMaskOverlay;
+  }
+
+  public getControlPill(): SikControlPillAdapter | undefined {
+    return this.sikControlPillAdapter;
   }
 
   public getRuntimeMode(): RuntimeMode {
@@ -385,6 +422,9 @@ export class PeliPrismOrchestrator
 
   public setLightingProfile(profile: LightingProfileId): void {
     this.engine.setLightingProfile(profile);
+    if (this.horizonRingRenderer !== undefined) {
+      this.horizonRingRenderer.setLightingProfile(profile);
+    }
   }
 
   public setSimulatedTrackingValid(valid: boolean): void {
