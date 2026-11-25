@@ -280,7 +280,7 @@ export class PeliPrismEngine {
         len3(obs.vel) >= PELIPRISM_CONFIG.DYNAMIC_SPEED_THRESHOLD_CM_S;
 
       if (eccDeg <= rTunnelDeg) {
-        if (isThreat || this.latch.has(obs.id)) {
+        if (isThreat || this.latch.has(obs.id) || this.fadeTimers.has(obs.id)) {
           this.latch.update(
             obs.id,
             true,

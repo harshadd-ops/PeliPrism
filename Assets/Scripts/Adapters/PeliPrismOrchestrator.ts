@@ -35,6 +35,7 @@ import type { TunnelMaskOverlay } from "../StandIn/TunnelMaskOverlay";
 import type { HorizonRingRenderer } from "./HorizonRingRenderer";
 import type { SpatialAudioCueAdapter } from "./SpatialAudioCueAdapter";
 import type { SikControlPillAdapter } from "./SikControlPillAdapter";
+import { WorldQueryHazardSource } from "./WorldQueryHazardSource";
 
 const OBSTACLE_POOL_CAPACITY = 32;
 /** Teleport guard: ignore single-frame jumps > 200 cm so velocity never spikes on camera reset. */
@@ -117,6 +118,7 @@ export class PeliPrismOrchestrator
   private readonly frame: EngineFrame = createEngineFrame("PREVIEW_STANDIN");
 
   private hazardSource: IHazardSource | null = null;
+  private worldQuerySource: WorldQueryHazardSource | null = null;
   private poseProviderOverride: IPoseProvider | null = null;
   private ringRenderer: IRingRenderer | null = null;
   private audioSink: IAudioCueSink | null = null;
@@ -137,8 +139,14 @@ export class PeliPrismOrchestrator
   public onAwake(): void {
     PeliPrismOrchestrator.instance = this;
 
-    if (this.tunnelCourse !== undefined && this.hazardSource === null) {
-      this.setHazardSource(new StandInHazardSource(this.tunnelCourse));
+    if (this.hazardSource === null) {
+      const standInFallback =
+        this.tunnelCourse !== undefined
+          ? new StandInHazardSource(this.tunnelCourse)
+          : null;
+      // Auto-selects WorldQueryModule on SPECS 27 hardware; cleanly falls back to StandInHazardSource in Preview.
+      const wq = new WorldQueryHazardSource(standInFallback);
+      this.setHazardSource(wq);
     }
 
     if (this.horizonRingRenderer !== undefined && this.ringRenderer === null) {
@@ -175,6 +183,8 @@ export class PeliPrismOrchestrator
 
   public setHazardSource(source: IHazardSource): void {
     this.hazardSource = source;
+    this.worldQuerySource =
+      source instanceof WorldQueryHazardSource ? source : null;
     this.engine.setMode(source.mode);
     if (this.tunnelMaskOverlay !== undefined) {
       this.tunnelMaskOverlay.setRuntimeMode(source.mode);
@@ -319,10 +329,26 @@ export class PeliPrismOrchestrator
       this.scratchPose.depthAgeSec = this.simulatedDepthAgeSec;
     }
 
+    if (this.worldQuerySource !== null) {
+      this.worldQuerySource.setCurrentTimeSec(tSec);
+    }
+
     const obstacleCount =
       this.hazardSource !== null
         ? this.hazardSource.sampleHazards(this.scratchPose, this.obstaclePool)
         : 0;
+
+    // Hardware depth stall watchdog (> 500 ms) trips trackingValid = false -> State 3: TRACKING_PAUSED (R-01).
+    if (
+      this.worldQuerySource !== null &&
+      this.worldQuerySource.mode === "HARDWARE_WORLD_QUERY"
+    ) {
+      const depthAge = this.worldQuerySource.getDepthAgeSec(tSec);
+      this.scratchPose.depthAgeSec = depthAge;
+      if (this.worldQuerySource.isHardwareStale(tSec)) {
+        this.scratchPose.trackingValid = false;
+      }
+    }
 
     this.engine.step(
       this.scratchPose,
