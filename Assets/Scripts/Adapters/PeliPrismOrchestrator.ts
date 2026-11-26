@@ -139,44 +139,65 @@ export class PeliPrismOrchestrator
   public onAwake(): void {
     PeliPrismOrchestrator.instance = this;
 
-    if (this.hazardSource === null) {
-      const standInFallback =
-        this.tunnelCourse !== undefined
-          ? new StandInHazardSource(this.tunnelCourse)
-          : null;
-      // Auto-selects WorldQueryModule on SPECS 27 hardware; cleanly falls back to StandInHazardSource in Preview.
-      const wq = new WorldQueryHazardSource(standInFallback);
-      this.setHazardSource(wq);
-    }
+    const bindCollaborators = (): void => {
+      if (this.hazardSource === null) {
+        const standInFallback =
+          this.tunnelCourse !== undefined
+            ? new StandInHazardSource(this.tunnelCourse)
+            : null;
+        // Auto-selects WorldQueryModule on SPECS 27 hardware; cleanly falls back to StandInHazardSource in Preview.
+        const wq = new WorldQueryHazardSource(standInFallback);
+        this.setHazardSource(wq);
+      }
 
-    if (this.horizonRingRenderer !== undefined && this.ringRenderer === null) {
-      this.ringRenderer = this.horizonRingRenderer;
-      this.horizonRingRenderer.setLightingProfile(
-        this.engine.getLightingProfile(),
-      );
-    }
+      if (this.horizonRingRenderer !== undefined && this.ringRenderer === null) {
+        this.ringRenderer = this.horizonRingRenderer;
+        if (typeof this.horizonRingRenderer.setLightingProfile === "function") {
+          this.horizonRingRenderer.setLightingProfile(
+            this.engine.getLightingProfile(),
+          );
+        }
+      }
 
-    if (
-      this.spatialAudioCueAdapter !== undefined &&
-      this.audioSink === null
-    ) {
-      this.audioSink = this.spatialAudioCueAdapter;
-    }
+      if (
+        this.spatialAudioCueAdapter !== undefined &&
+        this.audioSink === null
+      ) {
+        this.audioSink = this.spatialAudioCueAdapter;
+      }
 
-    if (this.sikControlPillAdapter !== undefined) {
-      this.sikControlPillAdapter.bindOrchestrator(this);
-    }
+      if (
+        this.sikControlPillAdapter !== undefined &&
+        typeof this.sikControlPillAdapter.bindOrchestrator === "function"
+      ) {
+        this.sikControlPillAdapter.bindOrchestrator(this);
+      }
 
-    if (this.tunnelMaskOverlay !== undefined) {
-      this.tunnelMaskOverlay.setRuntimeMode(this.frame.mode);
-      this.tunnelMaskOverlay.setTunnelDiameterDeg(
-        this.engine.getTunnelDiameterDeg(),
-      );
-    }
+      if (
+        this.tunnelMaskOverlay !== undefined &&
+        typeof this.tunnelMaskOverlay.setRuntimeMode === "function"
+      ) {
+        this.tunnelMaskOverlay.setRuntimeMode(this.frame.mode);
+        this.tunnelMaskOverlay.setTunnelDiameterDeg(
+          this.engine.getTunnelDiameterDeg(),
+        );
+      }
+    };
 
-    const updateEvent = this.createEvent("UpdateEvent");
+    bindCollaborators();
+    const startEvent = this.createEvent("OnStartEvent");
+    startEvent.bind(() => {
+      bindCollaborators();
+    });
+
+    // Run in LateUpdateEvent so camera/DeviceTracking and Stand-In cart motion settle before zero-lag HUD projection.
+    const updateEvent = this.createEvent("LateUpdateEvent");
     updateEvent.bind(() => {
       const dt = getDeltaTime();
+      // Skip Lens Studio's single zero-dt T=0 bootstrap frame before first render tick.
+      if (this.telemetry.getCount() === 0 && dt === 0) {
+        return;
+      }
       this.stepManual(dt, getTime());
     });
   }
@@ -473,6 +494,7 @@ export class PeliPrismOrchestrator
     this.telemetry.reset();
     this.resetVelocityFilter();
     this.ringRenderer?.clear();
+    this.spatialAudioCueAdapter?.reset();
     this.simulatedTrackingValid = true;
     this.simulatedDepthAgeSec = 0;
     this.prevState = "CLEAR_PATH";

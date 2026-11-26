@@ -4,6 +4,10 @@
     - !<own> 00000000-0000-0065-0000-000000000064
     - !<own> 0005641c-028d-459a-0000-000000014b4d
     - !<own> f5d74682-203a-4970-81ea-9fa7b88c96bb
+    - !<own> 16a83564-c19f-4b2e-93c1-30c8db3f15b1
+    - !<own> 9281b150-0907-432e-9e92-8b1fd2e8d285
+    - !<own> eea7abcf-8865-4a80-a6dd-6dd5fe815337
+    - !<own> 75cab186-76e9-43dd-9758-1c2daa7d6288
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -24,15 +28,19 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Position: {x: 0.000000, y: 160.000000, z: 48.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    []
+    - !<own> 35c8c34e-1d4a-4e88-85db-5bb391ac452d
+    - !<own> c46fedf4-ba58-4e90-838e-97bc58d4a55a
+    - !<own> 6a1f7120-e6ff-4aaf-b06b-54a91147136b
+    - !<own> 0a74858c-a3d6-42f4-a08f-ffa69cfcef77
   Components:
     - !<own> 00000000-0000-0065-0000-000000000065
     - !<own> e5553c8a-0b7e-4ef4-92d9-3e1318fb82c1
+    - !<own> ff1609ea-6a34-4570-852d-d74722339c75
 - !<Camera/00000000-0000-0065-0000-000000000065>
   PrefabRemaps:
     []
@@ -364,6 +372,21 @@
     - !<own> 05147ea1-cb6b-4629-9484-199a4aa4d92a
   Components:
     []
+- !<SceneObject/0a74858c-a3d6-42f4-a08f-ffa69cfcef77>
+  PrefabRemaps:
+    []
+  Name: SikControlPillRig
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 7a72ba48-447c-4ed1-b53e-a6a7f6e8c13b
 - !<SceneObject/0c355300-e635-47c1-a8c3-5ddef30b8824>
   PrefabRemaps:
     []
@@ -496,6 +519,21 @@
     - !<own> a6af4948-9adc-4052-ae22-db902dd2764e
   Components:
     []
+- !<SceneObject/16a83564-c19f-4b2e-93c1-30c8db3f15b1>
+  PrefabRemaps:
+    []
+  Name: PeliPrismStandInCourse
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8d59d5a9-9e92-4bef-80bf-967c60275f8d
 - !<SceneObject/181c239f-175e-4912-94fc-d37a2599b2d6>
   PrefabRemaps:
     []
@@ -708,6 +746,22 @@
     - !<own> a7da4af4-3d84-4acd-a31e-920a56b4c5c8
   Components:
     []
+- !<ScriptComponent/3042b89c-cb90-412c-b433-fcd74a99dff1>
+  PrefabRemaps:
+    []
+  Name: MessagingBridge
+  Enabled: true
+  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<RenderMeshVisual/335c5f8b-2917-49e8-8af5-220696e9bc09>
   PrefabRemaps:
     []
@@ -743,6 +797,22 @@
     - !<own> e42bbb9f-e951-4432-be2e-3cc712b1fc33
   Components:
     []
+- !<ScriptComponent/345881dc-0799-439c-817d-ccff35c9167b>
+  PrefabRemaps:
+    []
+  Name: LeafIndex
+  Enabled: true
+  ScriptAsset: !<reference> f2b2768b-1552-4bcb-826d-d5080e263035
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<RenderMeshVisual/35501b69-b651-41e6-9b64-72a252df8105>
   PrefabRemaps:
     []
@@ -763,6 +833,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/35c8c34e-1d4a-4e88-85db-5bb391ac452d>
+  PrefabRemaps:
+    []
+  Name: HorizonRingRig
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f51d4bbd-246c-4978-9494-0f451fef9ea1
 - !<SceneObject/3661a02d-e367-4cf5-af47-407a191f4ce2>
   PrefabRemaps:
     []
@@ -1139,6 +1224,21 @@
     - !<own> 80574bd1-697b-4bb5-b9ce-13b340146d82
   Components:
     - !<own> ccf4d3bc-d3c2-4580-b9c5-62f164ef7eef
+- !<SceneObject/6a1f7120-e6ff-4aaf-b06b-54a91147136b>
+  PrefabRemaps:
+    []
+  Name: SpatialAudioRig
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> aab644c0-3737-4d53-91e4-772724ca0094
 - !<SceneObject/6a7a67db-5675-49bb-8f31-ba0588e3cffc>
   PrefabRemaps:
     []
@@ -1259,6 +1359,21 @@
     - !<own> f666b5eb-6a03-4db0-9d84-5b34c6e8905a
   Components:
     []
+- !<SceneObject/75cab186-76e9-43dd-9758-1c2daa7d6288>
+  PrefabRemaps:
+    []
+  Name: LEAF Plugin Bridge
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 3042b89c-cb90-412c-b433-fcd74a99dff1
 - !<SceneObject/7605c62c-4c45-4fc0-b364-2d76d26f2b82>
   PrefabRemaps:
     []
@@ -1304,6 +1419,34 @@
     []
   Components:
     - !<own> c8e031d3-a8a1-468a-a419-427f8556de4c
+- !<ScriptComponent/7a72ba48-447c-4ed1-b53e-a6a7f6e8c13b>
+  PrefabRemaps:
+    []
+  Name: SikControlPillAdapter
+  Enabled: true
+  ScriptAsset: !<reference> 5e6296e3-1eef-400a-943f-8c0638c16f92
+  ScriptInputsDefault:
+    tunnelSizeInteractable: true
+    tunnelMaskInteractable: true
+    tunnelSizeLabelText: true
+    tunnelMaskLabelText: true
+    disclaimerBannerObject: true
+    disclaimerLabelText: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      orchestrator: !<MappingBased.AssignableType_1> 9c3371c9-6cf1-4174-acbd-ad18e90aa30b
+      headRigObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      tunnelSizeInteractable: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      tunnelMaskInteractable: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      tunnelSizeLabelText: !<reference.Text3D> 00000000-0000-0000-0000-000000000000
+      tunnelMaskLabelText: !<reference.Text3D> 00000000-0000-0000-0000-000000000000
+      disclaimerBannerObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      disclaimerLabelText: !<reference.Text3D> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/7aa85bd8-d423-42cd-b190-473711e94929>
   PrefabRemaps:
     []
@@ -1529,6 +1672,25 @@
     - !<own> b859e31c-4c76-46bd-bd6a-042228e52728
   Components:
     []
+- !<ScriptComponent/8d59d5a9-9e92-4bef-80bf-967c60275f8d>
+  PrefabRemaps:
+    []
+  Name: TunnelCourseStandIn
+  Enabled: true
+  ScriptAsset: !<reference> e5381635-f3ae-447f-9536-a28d85b392fb
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      corridorMaterial: !<reference.Material> 0a9945e2-d11d-4aab-a710-3ea5b6328651
+      obstacleMaterial: !<reference.Material> 2b7fb272-5635-44eb-b0c7-55a4349ac18e
+      cartMaterial: !<reference.Material> 99be9e7d-c97d-4a6f-871f-ee14947b3016
+      mugMaterial: !<reference.Material> 3c3c6f36-17a3-4c74-9792-066a81c512a2
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/8fe2a532-9bf3-4cde-b598-04ce5470718d>
   PrefabRemaps:
     []
@@ -1544,6 +1706,21 @@
     - !<own> 8cb3dd13-6ebf-41e6-9a23-94a69dd96f87
   Components:
     []
+- !<SceneObject/9281b150-0907-432e-9e92-8b1fd2e8d285>
+  PrefabRemaps:
+    []
+  Name: PeliPrismOrchestrator
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 9c3371c9-6cf1-4174-acbd-ad18e90aa30b
 - !<SceneObject/9468c53c-f76f-49b7-8a49-b5ec6af1c5a3>
   PrefabRemaps:
     []
@@ -1575,6 +1752,27 @@
     - !<own> a4de4ce7-f468-4966-8a06-e29eea60c023
   Components:
     []
+- !<ScriptComponent/9c3371c9-6cf1-4174-acbd-ad18e90aa30b>
+  PrefabRemaps:
+    []
+  Name: PeliPrismOrchestrator
+  Enabled: true
+  ScriptAsset: !<reference> ad60099c-7aca-47d5-b10c-d412fa43e6b7
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      tunnelCourse: !<MappingBased.AssignableType_1> 8d59d5a9-9e92-4bef-80bf-967c60275f8d
+      tunnelMaskOverlay: !<MappingBased.AssignableType_2> d73846bd-f271-481f-a0ba-0291a7844a7b
+      horizonRingRenderer: !<MappingBased.AssignableType_3> f51d4bbd-246c-4978-9494-0f451fef9ea1
+      spatialAudioCueAdapter: !<MappingBased.AssignableType_4> aab644c0-3737-4d53-91e4-772724ca0094
+      sikControlPillAdapter: !<MappingBased.AssignableType_5> 7a72ba48-447c-4ed1-b53e-a6a7f6e8c13b
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/9c3a7929-faa9-4369-a85c-c75a6ab4eee7>
   PrefabRemaps:
     []
@@ -1760,6 +1958,25 @@
     []
   Components:
     - !<own> 11c4bb09-7c38-4023-9802-74f9f28709a9
+- !<ScriptComponent/aab644c0-3737-4d53-91e4-772724ca0094>
+  PrefabRemaps:
+    []
+  Name: SpatialAudioCueAdapter
+  Enabled: true
+  ScriptAsset: !<reference> d9e27de4-7841-4429-bb87-04cfa2125611
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      headRigObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      cautionTrack: !<reference.AudioTrackAsset> a1c3c9da-f52a-45b8-a063-ef04af204532
+      urgentTrack: !<reference.AudioTrackAsset> da78d8b1-7fee-4efe-bf1c-30af847774ce
+      trackingPausedTrack: !<reference.AudioTrackAsset> 463e8133-4826-44d3-9a2f-5fc787091c39
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/abfa4c71-3560-46f0-9471-90e212f21185>
   PrefabRemaps:
     []
@@ -1955,6 +2172,21 @@
     []
   Components:
     []
+- !<SceneObject/c46fedf4-ba58-4e90-838e-97bc58d4a55a>
+  PrefabRemaps:
+    []
+  Name: TunnelMaskRig
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d73846bd-f271-481f-a0ba-0291a7844a7b
 - !<ScriptComponent/c8e031d3-a8a1-468a-a419-427f8556de4c>
   PrefabRemaps:
     []
@@ -2148,6 +2380,23 @@
     - !<own> bbcbfc17-8d65-4333-bce1-6f7239f690b8
   Components:
     []
+- !<ScriptComponent/d73846bd-f271-481f-a0ba-0291a7844a7b>
+  PrefabRemaps:
+    []
+  Name: TunnelMaskOverlay
+  Enabled: true
+  ScriptAsset: !<reference> 8b126b8f-ef51-4aa0-8b38-245cc35e2009
+  ScriptInputsDefault:
+    startEnabledInPreview: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      maskMaterial: !<reference.Material> b6136538-7870-4c3b-984c-e45b46bdc2b6
+      startEnabledInPreview: false
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/d9071294-12e8-425f-98f1-bf308a02639e>
   PrefabRemaps:
     []
@@ -2351,6 +2600,21 @@
     Fingers_length: 0.000000
     Thumb_inflate: 0.000000
     Thumb_length: 0.000000
+- !<SceneObject/eea7abcf-8865-4a80-a6dd-6dd5fe815337>
+  PrefabRemaps:
+    []
+  Name: PeliPrismLeafIndex
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 345881dc-0799-439c-817d-ccff35c9167b
 - !<SceneObject/f0394c5d-4c44-4c65-a77c-e1c7e05ca905>
   PrefabRemaps:
     []
@@ -2382,6 +2646,25 @@
   Components:
     - !<own> d3e2fbc5-8795-4913-9af6-c8626f8e6d9c
     - !<own> 275aeb4d-77ac-4b1b-811e-907652542110
+- !<ScriptComponent/f51d4bbd-246c-4978-9494-0f451fef9ea1>
+  PrefabRemaps:
+    []
+  Name: HorizonRingRenderer
+  Enabled: true
+  ScriptAsset: !<reference> 285659e7-671c-4bfc-bb16-acbd5690af89
+  ScriptInputsDefault:
+    urgentPulseHz: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      additiveArcMaterial: !<reference.Material> 6d024eb4-ade8-4ea1-b752-b521b04ea099
+      acquiredWireframeMaterial: !<reference.Material> c94c17f5-787e-4a16-92e5-a3632187261f
+      headRigObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      urgentPulseHz: !<float> 0.000000
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/f5d74682-203a-4970-81ea-9fa7b88c96bb>
   PrefabRemaps:
     - 012a3973-9507-4230-a6ff-2b8dfd2154fe: e3ec5982-f5aa-45f3-4551-4d3a92a1f432
@@ -2603,3 +2886,8 @@
     - !<own> bb75b5ea-8baf-4d8d-bcf8-49bd79873881
   Components:
     []
+- !<AudioListenerComponent/ff1609ea-6a34-4570-852d-d74722339c75>
+  PrefabRemaps:
+    []
+  Name: Audio Listener
+  Enabled: true

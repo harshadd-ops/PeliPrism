@@ -104,6 +104,10 @@ export class SikControlPillAdapter extends BaseScriptComponent {
 
     this.setupDisclaimerBanner(pill);
     this.syncLabels();
+    const startEvent = this.createEvent("OnStartEvent");
+    startEvent.bind(() => {
+      this.syncLabels();
+    });
   }
 
   public bindOrchestrator(orch: PeliPrismOrchestrator): void {
@@ -187,10 +191,13 @@ export class SikControlPillAdapter extends BaseScriptComponent {
   private syncLabels(): void {
     const orch = this.resolveOrchestrator();
     const deg =
-      orch !== null
+      orch !== null && typeof orch.getEngine === "function"
         ? orch.getEngine().getTunnelDiameterDeg()
         : PELIPRISM_CONFIG.DEFAULT_TUNNEL_DIAM_DEG;
-    const maskOn = orch !== null ? orch.isMaskEnabled() : false;
+    const maskOn =
+      orch !== null && typeof orch.isMaskEnabled === "function"
+        ? orch.isMaskEnabled()
+        : false;
     this.tunnelSizeLabel = `Tunnel: ${deg}°`;
     this.tunnelMaskLabel = maskOn ? "Mask: ON" : "Mask: OFF";
     if (this.tunnelSizeLabelText !== undefined) {
@@ -211,7 +218,7 @@ export class SikControlPillAdapter extends BaseScriptComponent {
     btnObj.getTransform().setLocalPosition(new vec3(localXCm, 0, 0));
 
     // Tremor-forgiving 5.5 x 5.5 cm (3.5 deg at 90 cm) pinch collider (F-07, P-02).
-    const collider = btnObj.createComponent(ColliderComponent.getTypeName());
+    const collider = btnObj.createComponent("Physics.ColliderComponent");
     const box = Shape.createBoxShape();
     box.size = new vec3(
       PELIPRISM_CONFIG.PILL_BUTTON_SIZE_CM,
@@ -233,7 +240,7 @@ export class SikControlPillAdapter extends BaseScriptComponent {
       banner
         .getTransform()
         .setLocalPosition(new vec3(0, PELIPRISM_CONFIG.PILL_HEIGHT_CM + 1.5, 0));
-      const text = banner.createComponent(Text3D.getTypeName());
+      const text = banner.createComponent("Component.Text3D");
       text.text = SUPPLEMENTAL_AID_DISCLAIMER;
       text.size = 1.4;
       this.disclaimerBannerObject = banner;

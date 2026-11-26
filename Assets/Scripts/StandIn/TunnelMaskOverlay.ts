@@ -79,7 +79,7 @@ export class TunnelMaskOverlay extends BaseScriptComponent {
       new vec3(0, 0, -PELIPRISM_CONFIG.FOCAL_Z_CM),
     );
 
-    const visual = obj.createComponent(RenderMeshVisual.getTypeName());
+    const visual = obj.createComponent("Component.RenderMeshVisual");
     visual.mesh = buildUnitScotomaAnnulusMesh();
     if (this.maskMaterial !== undefined) {
       const mat = this.maskMaterial.clone();

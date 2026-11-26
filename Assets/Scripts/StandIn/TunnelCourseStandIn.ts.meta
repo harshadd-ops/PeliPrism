@@ -1,0 +1,55 @@
+- !<AssetImportMetadata/f305fae7-d0ba-4474-9726-412ef5358146>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e5381635-f3ae-447f-9536-a28d85b392fb
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e5381635-f3ae-447f-9536-a28d85b392fb
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> de04bcf2-07b1-4dd6-9c5e-87c2cc9e1b0c
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/de04bcf2-07b1-4dd6-9c5e-87c2cc9e1b0c>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 69685d40-1bc2-4b48-9386-cbcb8ad2b943
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cartMaterial: false
+    corridorMaterial: false
+    mugMaterial: false
+    obstacleMaterial: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - corridorMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      obstacleMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      cartMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      mugMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Material corridorMaterial
+    - // @input Asset.Material obstacleMaterial
+    - // @input Asset.Material cartMaterial
+    - // @input Asset.Material mugMaterial

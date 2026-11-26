@@ -251,6 +251,19 @@ declare interface EventNameMap {
   DelayedCallbackEvent: DelayedCallbackEvent;
 }
 
+declare class DeviceTracking extends Component {
+  static getTypeName(): TypeName<DeviceTracking>;
+}
+
+declare interface ComponentNameMap {
+  "Component.Camera": Camera;
+  "Component.DeviceTracking": DeviceTracking;
+  "Component.RenderMeshVisual": RenderMeshVisual;
+  "Component.AudioComponent": AudioComponent;
+  "Component.Text3D": Text3D;
+  "Physics.ColliderComponent": ColliderComponent;
+}
+
 declare class SceneObject extends ScriptObject {
   name: string;
   enabled: boolean;
@@ -260,17 +273,22 @@ declare class SceneObject extends ScriptObject {
   getChildrenCount(): number;
   getChild(index: number): SceneObject;
   destroy(): void;
-  getComponent<T extends Component>(
-    componentType: TypeName<T> | string,
-  ): T | null;
+  getComponent<K extends keyof ComponentNameMap>(
+    componentType: K,
+  ): ComponentNameMap[K] | null;
+  getComponent<T extends Component>(componentType: TypeName<T>): T | null;
   getComponents<T extends Component>(
-    componentType: TypeName<T> | string,
+    componentType: TypeName<T> | keyof ComponentNameMap,
   ): T[];
-  createComponent<T extends Component>(
-    componentType: TypeName<T> | string,
-  ): T;
+  createComponent<K extends keyof ComponentNameMap>(
+    componentType: K,
+  ): ComponentNameMap[K];
+  createComponent<T extends Component>(componentType: TypeName<T>): T;
+  getComponentInDescendants<K extends keyof ComponentNameMap>(
+    componentType: K,
+  ): ComponentNameMap[K] | null;
   getComponentInDescendants<T extends Component>(
-    componentType: TypeName<T> | string,
+    componentType: TypeName<T>,
   ): T | null;
 }
 

@@ -1,0 +1,67 @@
+- !<AssetImportMetadata/de6018ee-d0d0-45a0-b214-14184b87659e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 5e6296e3-1eef-400a-943f-8c0638c16f92
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 5e6296e3-1eef-400a-943f-8c0638c16f92
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 2a97210c-b832-4e97-ab73-c9e102541a12
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/2a97210c-b832-4e97-ab73-c9e102541a12>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 8f48b378-ad00-4a92-806f-f971c4f1f7ed
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    disclaimerBannerObject: false
+    disclaimerLabelText: false
+    headRigObject: false
+    orchestrator: false
+    tunnelMaskInteractable: false
+    tunnelMaskLabelText: false
+    tunnelSizeInteractable: false
+    tunnelSizeLabelText: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - orchestrator: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      headRigObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      tunnelSizeInteractable: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      tunnelMaskInteractable: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      tunnelSizeLabelText: !<reference.Text3D> 00000000-0000-0000-0000-000000000000
+      tunnelMaskLabelText: !<reference.Text3D> 00000000-0000-0000-0000-000000000000
+      disclaimerBannerObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      disclaimerLabelText: !<reference.Text3D> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 orchestrator
+    - // @input SceneObject headRigObject
+    - // @input AssignableType_2 tunnelSizeInteractable
+    - // @input AssignableType_3 tunnelMaskInteractable
+    - // @input Component.Text3D tunnelSizeLabelText
+    - // @input Component.Text3D tunnelMaskLabelText
+    - // @input SceneObject disclaimerBannerObject
+    - // @input Component.Text3D disclaimerLabelText

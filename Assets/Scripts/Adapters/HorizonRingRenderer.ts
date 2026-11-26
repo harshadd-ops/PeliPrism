@@ -322,7 +322,7 @@ export class HorizonRingRenderer
       const innerObj = global.scene.createSceneObject(`HorizonArcInner_${i}`);
       innerObj.setParent(root);
       const innerVisual = innerObj.createComponent(
-        RenderMeshVisual.getTypeName(),
+        "Component.RenderMeshVisual",
       );
       innerVisual.mesh = defaultInner;
       const innerPass = this.attachAdditiveMaterial(
@@ -333,7 +333,7 @@ export class HorizonRingRenderer
       const outerObj = global.scene.createSceneObject(`HorizonArcChevron_${i}`);
       outerObj.setParent(root);
       const outerVisual = outerObj.createComponent(
-        RenderMeshVisual.getTypeName(),
+        "Component.RenderMeshVisual",
       );
       outerVisual.mesh = defaultOuter;
       outerVisual.enabled = false;
@@ -356,7 +356,7 @@ export class HorizonRingRenderer
     pauseObj.setParent(plane);
     pauseObj.enabled = false;
     const pauseVisual = pauseObj.createComponent(
-      RenderMeshVisual.getTypeName(),
+      "Component.RenderMeshVisual",
     );
     pauseVisual.mesh = this.pauseMeshes.get(this.lastPresetDeg) ?? null;
     this.pauseGlyphObject = pauseObj;
@@ -371,7 +371,7 @@ export class HorizonRingRenderer
     for (let i = 0; i < PELIPRISM_CONFIG.MAX_ACQUIRED_CONTOURS; i++) {
       const cObj = global.scene.createSceneObject(`AcquiredWireframe_${i}`);
       cObj.enabled = false;
-      const cVisual = cObj.createComponent(RenderMeshVisual.getTypeName());
+      const cVisual = cObj.createComponent("Component.RenderMeshVisual");
       cVisual.mesh = wireMesh;
       const cPass = this.attachAdditiveMaterial(
         cVisual,

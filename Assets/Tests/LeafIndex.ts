@@ -1,6 +1,6 @@
 /**
  * LeafIndex.ts — Registers all 6 PeliPrism AR LEAF scenarios with DefaultScenarioManager
- * via @scenariosIndex (Leaf.lspkg).
+ * via @scenariosIndex (Leaf.lspkg) for Lens Studio 5.23.2.
  */
 
 import { scenariosIndex } from "Leaf.lspkg/Scenarios/decorator/ScenarioIndexDecorator";
@@ -14,7 +14,8 @@ import {
   Scenario6_TrackingLossTriggersFailSafePauseGlyph,
 } from "./PeliPrismLeafTests";
 
-export class PeliPrismLeafIndex {
+@component
+export class PeliPrismLeafIndex extends BaseScriptComponent {
   @scenariosIndex
   public static readonly scenarios: ScenarioMetadata[] = [
     {

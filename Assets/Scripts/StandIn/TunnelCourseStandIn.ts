@@ -385,7 +385,7 @@ export class TunnelCourseStandIn
     xf.setWorldPosition(new vec3(cx, cy, cz));
     xf.setLocalScale(new vec3(sx, sy, sz));
 
-    const visual = obj.createComponent(RenderMeshVisual.getTypeName());
+    const visual = obj.createComponent("Component.RenderMeshVisual");
     visual.mesh = this.unitBoxMesh;
     if (material !== undefined) {
       visual.mainMaterial = material.clone();

@@ -1,0 +1,55 @@
+- !<AssetImportMetadata/4b721b29-6bdc-4258-a18c-e2d7e15e65e9>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> d9e27de4-7841-4429-bb87-04cfa2125611
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> d9e27de4-7841-4429-bb87-04cfa2125611
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> a6b8efb7-cd49-4d69-867d-2f775165f08f
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/a6b8efb7-cd49-4d69-867d-2f775165f08f>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 66878601-ce90-4667-af75-700dc0f83b8a
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cautionTrack: false
+    headRigObject: false
+    trackingPausedTrack: false
+    urgentTrack: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - headRigObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      cautionTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      urgentTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      trackingPausedTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject headRigObject
+    - // @input Asset.AudioTrackAsset cautionTrack
+    - // @input Asset.AudioTrackAsset urgentTrack
+    - // @input Asset.AudioTrackAsset trackingPausedTrack

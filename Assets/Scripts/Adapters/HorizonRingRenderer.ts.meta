@@ -1,0 +1,55 @@
+- !<AssetImportMetadata/a7192e91-1d0b-4790-9e27-26adc29b7cc2>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 285659e7-671c-4bfc-bb16-acbd5690af89
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 285659e7-671c-4bfc-bb16-acbd5690af89
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 88fd3027-f203-4629-a430-f1d41060cdaa
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/88fd3027-f203-4629-a430-f1d41060cdaa>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 46c9acdf-2877-4599-9c4a-78dce7f62ac0
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    acquiredWireframeMaterial: false
+    additiveArcMaterial: false
+    headRigObject: false
+    urgentPulseHz: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - additiveArcMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      acquiredWireframeMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      headRigObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      urgentPulseHz: !<float> 0.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Material additiveArcMaterial
+    - // @input Asset.Material acquiredWireframeMaterial
+    - // @input SceneObject headRigObject
+    - // @input float urgentPulseHz

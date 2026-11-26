@@ -1,0 +1,61 @@
+- !<AssetImportMetadata/59de80a4-3275-460c-9a02-7ff9c9c2c827>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> ad60099c-7aca-47d5-b10c-d412fa43e6b7
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> ad60099c-7aca-47d5-b10c-d412fa43e6b7
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 2645d9a5-6a58-4de8-a11a-b384f9600341
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/2645d9a5-6a58-4de8-a11a-b384f9600341>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: b5cd0f09-1715-435e-9040-d9a1b8febed7
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraObject: false
+    horizonRingRenderer: false
+    sikControlPillAdapter: false
+    spatialAudioCueAdapter: false
+    tunnelCourse: false
+    tunnelMaskOverlay: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      tunnelCourse: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      tunnelMaskOverlay: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      horizonRingRenderer: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      spatialAudioCueAdapter: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      sikControlPillAdapter: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject cameraObject
+    - // @input AssignableType_1 tunnelCourse
+    - // @input AssignableType_2 tunnelMaskOverlay
+    - // @input AssignableType_3 horizonRingRenderer
+    - // @input AssignableType_4 spatialAudioCueAdapter
+    - // @input AssignableType_5 sikControlPillAdapter

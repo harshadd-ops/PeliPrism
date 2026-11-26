@@ -73,7 +73,7 @@ export class SpatialAudioCueAdapter
     emitter.setParent(parent);
     emitter.getTransform().setLocalPosition(this.emitterVecScratch);
 
-    const audio = emitter.createComponent(AudioComponent.getTypeName());
+    const audio = emitter.createComponent("Component.AudioComponent");
     audio.volume = this.volumeGain;
     audio.spatialAudio.enabled = true;
     audio.spatialAudio.positionEffect.enabled = true;
