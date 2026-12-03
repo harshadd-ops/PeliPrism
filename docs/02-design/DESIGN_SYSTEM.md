@@ -76,6 +76,17 @@ During AR wear, there is only one optical mode: **Additive Dark-Void (`#000000` 
 | Caution Accent | `#FFB800` (on `#0B0F14`) | `#9A6700` (on `#F7F9FB`) | `10.9:1` (Dark) / `5.1:1` (Light) |
 | Urgent Accent | `#FF6B6B` (on `#0B0F14`) | `#C62828` (on `#F7F9FB`) | `6.7:1` (Dark) / `5.8:1` (Light) |
 
+### 3.4 Brand & Repository Identity Tokens (Non-Runtime)
+
+External brand surfaces (GitHub `README.md`, Devpost banners, app/Lens icons, video intro cards) use a strict 3-token neutral/amber palette plus one waveguide-safe onboarding white, completely decoupled from the runtime safety palette in §3.1. See [BRAND_LOGO_SPEC.md](./BRAND_LOGO_SPEC.md) for exact parametric SVG geometry and `16 px` legibility invariants.
+
+| Token Name | Hex | Role | Contrast vs `#0B0F14` | Contrast vs `#F8FAFC` / `#FFFFFF` | WCAG 2.2 Constraint |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `--pp-brand-obsidian` | `#0B0F14` | Primary icon tile fill, light-mode wordmark & monochrome ink | `1.00:1` | `18.37:1` / `19.22:1` | Passes AA/AAA |
+| `--pp-brand-paper` | `#F8FAFC` | Dark-mode central aperture, dark-mode wordmark & light export canvas | `18.37:1` | `1.00:1` | Passes AA/AAA (external brand surface only; v1 Clinic Portal uses `#F7F9FB`) |
+| `--pp-brand-amber` | `#D99B26` | `10 o'clock` outer prism crescent accent | `7.93:1` | `2.32:1` / `2.42:1` | Must always sit inside the `#0B0F14` badge on light surfaces (`>= 3.0:1` SC 1.4.11) |
+| `--pp-brand-waveguide-white` | `#E8EEF2` | Optional stationary `CMP-07` onboarding card aperture (`F-10`) | `16.42:1` (`17.94:1` vs `#000000`) | — | Complies with §3.1 `#FFFFFF` waveguide prohibition |
+
 ---
 
 ## 4. Typography & Indic Script System

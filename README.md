@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./devpost/brand/peliprism-lockup-dark.svg" />
+    <img src="./devpost/brand/peliprism-lockup-light.svg" alt="PeliPrism AR" width="420" />
+  </picture>
+</p>
+
 # PeliPrism AR
 > **Head-Tracked Optical Peripheral Field-Expander & Collision-Horizon Ribbon for Tunnel Vision on Snap `SPECS 27`**
 > *Restore the edge of sight without blinding the center.*
