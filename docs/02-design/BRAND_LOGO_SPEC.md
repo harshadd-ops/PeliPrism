@@ -1,30 +1,33 @@
 # PeliPrism AR — Brand Mark & Logo Specification
-> Project: PeliPrism AR · Owner: harshadd-ops · Status: Draft v1.1 (Round 1 Resolved) · Last updated: 2026-12-03
+> Project: PeliPrism AR · Owner: harshadd-ops · Status: Approved v2.0 (Monolith Optical Aperture) · Last updated: 2026-12-03
 > Related: [Design System](./DESIGN_SYSTEM.md) · [UI Spec](./UI_SPEC.md) · [Project Brief](../00-overview/PROJECT_BRIEF.md) · [Devpost Design Brief](../../devpost/design-brief.md)
 
 ---
 
 ## 1. Problem Statement & Design Principle
 
-`PeliPrism AR` (`build/peliprism-ar`) has a spatial runtime design system (`DESIGN_SYSTEM.md`) and 3D preview assets, but lacks a canonical project mark, favicon/app icon, Lens Studio project icon, and GitHub/Devpost header lockup.
+`PeliPrism AR` (`build/peliprism-ar`) needs a canonical project mark, favicon/app icon suite, Lens Studio project icon, and GitHub/Devpost header lockup that matches the calm, sculpted hardware-monolith aesthetic of the project portfolio (`Mudra`, `Margdarshak`, `Talos`, `GallaVani`) while accurately expressing PeliPrism AR's optical physics.
 
-A generic multi-color neon AR icon conflicts with the project's clinical restraint and becomes unreadable at `16×16 px`, whereas using raw runtime HUD proportions (`0.45 cm` stroke on `8.00 cm` radius, `5.6%` thickness-to-radius) or literal `51° / 10°` (`5.1:1`) scaling collapses the central ring to sub-pixel noise at favicon sizes.
+Generic multi-color neon AR icons or lopsided caution-yellow arcs feel agitated and conflict with clinical low-vision restraint. Conversely, raw runtime HUD proportions (`0.45 cm` stroke on `8.00 cm` radius) vanish at `16×16 px`.
 
-**Core Principle:** Construct a single two-primitive geometric mark—an **open central optical aperture** (intact `20/20` fovea) paired with an **asymmetric `10 o'clock` prism-beveled outer crescent** (`10°–51°` peripheral collision compression)—that preserves silhouette clarity from `16×16 px` to `1024×1024 px` using a strict 3-token neutral/amber palette (`#0B0F14`, `#F8FAFC`, `#D99B26`).
+**Core Principle:** Construct a **bilaterally symmetrical, precision-machined optical mark** composed of strictly three geometric elements—two wide-field **peripheral collector arcs** (`104°` left and right arcs with `4.2`-unit machined corner fillets) cradling a centered **optical cerulean-sapphire aperture ring** around an **unobstructed open central fovea**—housed inside an anodized obsidian Apple superellipse squircle vessel for app/icon contexts and paired with a clean `PeliPrism | AR` wordmark for repository and Devpost headers.
 
 ---
 
 ## 2. Goals & Non-Goals
 
 ### 2.1 In-Scope Goals
-1. **Canonical Geometric Mark (`1:1` viewBox `0 0 128 128`):** Strictly two SVG primitives inside `<g id="brand-mark">` (one hollow circular aperture ring, one `10 o'clock` prism-beveled crescent) with zero gradients, drop shadows, or decorative tick clutter.
-2. **Dark, Light & Monochrome Asset Suite:**
-   - Primary universal app/icon tile (`#0B0F14` rounded-square `rx="28"` containing `#F8FAFC` aperture + `#D99B26` crescent).
-   - Dual-theme horizontal `PeliPrism AR` wordmark lockups (`480×128`) for `README.md` (`<picture>` dark/light switching) and Devpost banners, with typography converted to deterministic `<path>` outlines via `fontTools`.
-   - Single-ink monochrome SVGs (`#0B0F14` and `#F8FAFC`) for bare print/watermark use.
-   - Additive-safe waveguide mark (`#E8EEF2` + `#D99B26` on an alpha-transparent canvas with no background `<rect>`) staged in `devpost/brand/` for optional future stationary `CMP-07` onboarding card use (without editing `SikControlPillAdapter.ts`).
-3. **Raster Exports & Deterministic Legibility Gate:** PNG renders across `[16, 24, 32, 48, 64, 128, 256, 512, 1024]` px plus `960×256` lockup PNGs and `Assets/Textures/peliprism_lens_icon_1024.png` (`rx="0"`), verified automatically for padding, contrast, central hole openness, and ring-to-crescent gap separation at `16 px`.
-4. **Repository & Lens Integration:** Store brand assets in `devpost/brand/`, generator/verification tooling in `scripts/`, Lens icon PNG in `Assets/Textures/peliprism_lens_icon_1024.png`, and document brand color tokens in `docs/02-design/DESIGN_SYSTEM.md` §3.4 and `README.md`.
+1. **Canonical Symmetrical Mark (`512 × 512` viewBox):**
+   - Two symmetrical wide-field peripheral collector arcs (`r_in = 112`, `r_out = 142`, spanning `128°..232°` left and `-52°..52°` right, `4.2`-unit corner fillets).
+   - Centered optical aperture ring (`r_in = 32`, `r_out = 66`) leaving a `64`-unit (`12.5%`) unobstructed central fovea void and `46`-unit radial gap to the collector arcs.
+2. **Monolith Vessel, Dark/Light Symbol & Monochrome/Waveguide Suite:**
+   - **App/Icon Squircle (`peliprism-mark-tile.svg`):** Continuous Apple superellipse squircle (`64..448` inside `512×512`) with anodized obsidian gradient (`#292930 -> #141418 -> #070709`), specular rim bevel, subtle inner datum ring, brushed-platinum collector arcs (`#FFFFFF -> #E4E4E9 -> #9E9EA9`), and calm optical sapphire-cerulean center aperture (`#88C8E3 -> #4B92B0 -> #255A73`).
+   - **Full-Bleed Stage Monolith (`peliprism-mark-stage.svg` & `Assets/Textures/peliprism_lens_icon_1024.png`):** Same superellipse monolith centered over `#060608 -> #19191D` stage for `1024×1024` Lens Studio / store icons.
+   - **Bare Dark & Light Symbols (`peliprism-mark-dark.svg`, `peliprism-mark-light.svg`):** Standalone symbol scaled cleanly into `512×512` (`brushed platinum` on dark; `anodized obsidian #282A32 -> #101115` + deepened sapphire `#5BA3C2 -> #387998 -> #1F4E66` on light).
+   - **Flat Monochrome & Additive Waveguide Vectors:** `peliprism-mark-mono-dark.svg` (`#0B0F14`), `peliprism-mark-mono-light.svg` (`#F8FAFC`), and `peliprism-mark-waveguide.svg` (`#E8EEF2` + `#4E94B2` on alpha-transparent canvas, zero gradients/filters).
+   - **Dual-Theme Horizontal Lockups (`480×128`):** `peliprism-lockup-dark.svg` and `peliprism-lockup-light.svg` with outlined `fontTools` `<path>` `PeliPrism | AR` typography for `README.md` (`<picture>` dark/light switching) and `960×256` PNG exports.
+3. **Raster Exports & Legibility Gate:** Export `[16, 24, 32, 48, 64, 128, 256, 512, 1024]` px PNGs, `960×256` lockups, and `Assets/Textures/peliprism_lens_icon_1024.png`, verified automatically for margins, foveal center openness, sapphire/platinum color separation at `16 px`, and visual inspection.
+4. **Repository & Lens Integration:** Store brand assets in `devpost/brand/`, generator/verification script in `scripts/`, Lens icon PNG in `Assets/Textures/peliprism_lens_icon_1024.png`, and document tokens in `docs/02-design/DESIGN_SYSTEM.md` §3.4 and `README.md`.
 
 ### 2.2 Out-of-Scope Non-Goals
 1. **Zero Runtime Mobility Changes:** Never modify `Assets/Scripts/Core/`, `PeliPrismConfig.ts`, `HorizonRingRenderer.ts`, `SikControlPillAdapter.ts`, or `State 0 CLEAR_PATH` (`0` HUD pixels during walking).
@@ -38,57 +41,41 @@ A generic multi-color neon AR icon conflicts with the project's clinical restrai
 
 ### 3.1 Brand Palette Tokens (Distinct from Runtime Safety Tokens)
 
-Brand colors govern repository, Devpost, video intro, and app icon surfaces. They are separate from runtime optical safety tokens (`#FFB800`, `#FF5252`, `#00F0FF`, `#D9A05B` in `DESIGN_SYSTEM.md` §3.1).
+Brand colors govern repository, Devpost, video intro, and app icon surfaces. They derive from PeliPrism AR's optical depth-clarity hue family (`--pp-cue-acquired` `#00F0FF` reduced in chroma to calm clinical sapphire-cerulean) while staying strictly separate from runtime safety tokens (`#FFB800`, `#FF5252`, `#00F0FF`, `#D9A05B` in `DESIGN_SYSTEM.md` §3.1).
 
-| Token | Hex | Role | Contrast vs `#0B0F14` | Contrast vs `#F8FAFC` / `#FFFFFF` | WCAG 2.2 Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `--pp-brand-obsidian` | `#0B0F14` | Primary icon tile fill, light-mode text & monochrome ink | `1.00:1` | `18.37:1` / `19.22:1` | Passes AA/AAA |
-| `--pp-brand-paper` | `#F8FAFC` | Dark-mode central aperture, dark-mode wordmark & light export canvas | `18.37:1` | `1.00:1` | Passes AA/AAA |
-| `--pp-brand-amber` | `#D99B26` | `10 o'clock` outer prism crescent accent | **`7.93:1`** | `2.32:1` / `2.42:1` *(Fails 3:1)* | Passes on `#0B0F14`; **never unframed on light bg** |
-| `--pp-brand-waveguide-white` | `#E8EEF2` | Optional stationary `CMP-07` onboarding card aperture (`F-10`) | `16.42:1` (`17.94:1` vs `#000000`) | — | Complies with `DESIGN_SYSTEM.md` §3.1 (`#FFFFFF` ban) |
+| Token | Hex / Stop Range | Role | Contrast Notes |
+| :--- | :--- | :--- | :--- |
+| `--pp-brand-obsidian` | `#0B0F14` (monolith `#292930 → #141418 → #070709`) | Monolith vessel, light-mode wings & light-mode wordmark | `18.37:1` vs `#F8FAFC` / `19.22:1` vs `#FFFFFF` |
+| `--pp-brand-paper` | `#F8FAFC` (platinum `#FFFFFF → #E4E4E9 → #9E9EA9`) | Dark-mode collector wings, dark-mode wordmark & light export canvas | `18.37:1` vs `#0B0F14` |
+| `--pp-brand-cerulean` | `#4E94B2` (dark `#88C8E3 → #4B92B0 → #255A73`; light `#5BA3C2 → #387998 → #1F4E66`) | Centered optical aperture ring | `#4E94B2`: `5.68:1` on `#0B0F14`, `3.24:1` on `#F8FAFC`; `#387998`: `4.64:1` on `#F8FAFC` |
+| `--pp-brand-waveguide-white` | `#E8EEF2` | Optional stationary `CMP-07` onboarding card wings (`F-10`) | `16.42:1` vs `#0B0F14`, `17.94:1` vs `#000000` (`DESIGN_SYSTEM.md` §3.1 compliant) |
 
-### 3.2 Light-Surface Contrast Enforcement Rule
-Because `#D99B26` on `#F8FAFC` (`2.32:1`) fails WCAG 2.2 SC 1.4.11 (`>= 3.0:1` non-text graphics), **light-mode brand lockups must enclose the two-primitive mark inside the `#0B0F14` rounded-square badge (`rx="28"`)** (preserving `7.93:1` amber contrast and `18.37:1` aperture contrast without introducing a fourth color), paired with `#0B0F14` wordmark text. For bare unboxed light-background placement, use the single-ink `#0B0F14` monochrome SVG (`19.22:1`). Note that `#F8FAFC` is strictly an external brand paper surface (`DESIGN_SYSTEM.md` §3.4), keeping `#F7F9FB` intact for the v1 Clinic Portal (§3.3) and `#E8EEF2` intact as the waveguide cap (§3.1).
+### 3.2 Light/Dark Polarity Parity
+Dark-surface variants use brushed platinum (`#FFFFFF → #9E9EA9`) collector arcs paired with `#88C8E3 → #255A73` optical sapphire. Light-surface variants invert the collector arcs to anodized obsidian (`#282A32 → #101115`) paired with deepened optical sapphire (`#5BA3C2 → #1F4E66`, passing WCAG AA/SC 1.4.11 on `#F8FAFC` and `#FFFFFF`), while `#F7F9FB` remains untouched for the v1 Clinic Portal (`DESIGN_SYSTEM.md` §3.3).
 
 ---
 
 ## 4. Exact Parametric Geometry & `16 px` Legibility Invariants
 
-All coordinates below use a **`128 × 128` SVG `viewBox="0 0 128 128"`** (`+X` right, `+Y` down; SVG angle `0°` = `+X` 3 o'clock, `270°` = `-Y` 12 o'clock, **`210°` SVG / `300°` clock bearing = `10 o'clock`**).
+All symbol coordinates below use a **`512 × 512` SVG `viewBox="0 0 512 512"`** centered at **`(256.0, 256.0)`**:
 
-### 4.1 Two-Primitive Construction & Optical Centering
-To balance the upper-left `10 o'clock` crescent visually inside the square canvas, the shared optical center `C_in = (cx, cy)` is offset down-right to **`(80.0, 75.0)`**:
+### 4.1 Three-Element Symmetrical Construction
+1. **Superellipse Squircle Vessel (Tiled & Stage Variants):**
+   - Path: `M256 64C389.7 64 448 122.3 448 256C448 389.7 389.7 448 256 448C122.3 448 64 389.7 64 256C64 122.3 122.3 64 256 64Z`.
+   - Includes `3 px` inner datum ring (`88..424`, `#FFFFFF` at `6%` opacity) and `5 px` top-lit specular rim bevel (`67..445`).
+   - Note: In `peliprism-mark-tile.svg`, the squircle fills `16..496` (scale `1.25` from `64..448` around `(256, 256)`) with transparent outer corners so `16×16` icons fill the tile cleanly (`>= 1 px` transparent margin, `>= 2 px` inside the vessel to the arcs).
+2. **Outer Peripheral Collector Arcs (`2` Symmetrical Primitives):**
+   - Center `(256.0, 256.0)`, `r_in = 112.0`, `r_out = 142.0` (`30.0`-unit radial thickness), machined corner fillet `r_fillet = 4.2`.
+   - Left arc spans `128°` to `232°` (`104°`); Right arc spans `-52°` to `+52°` (`104°`).
+3. **Centered Optical Aperture Ring (`1` Primitive):**
+   - Center `(256.0, 256.0)`, `r_out = 66.0`, `r_in = 32.0` (`34.0`-unit ring thickness, `64.0`-unit hollow fovea void, `46.0`-unit clear radial gap to the outer collector arcs).
+   - SVG `<path fill-rule="evenodd">`: `M 256 190 A 66 66 0 1 0 256 322 A 66 66 0 1 0 256 190 Z M 256 224 A 32 32 0 1 1 256 288 A 32 32 0 1 1 256 224 Z`.
 
-1. **Primitive 1 — Central Optical Aperture (Hollow Annulus):**
-   - Center: `C_in = (80.0, 75.0)`.
-   - Inner open void radius: `r_in = 15.0` (`diameter = 30.0` = `23.4%` of `128`, leaving a `3.75 px` empty hole at `16×16`).
-   - Outer ring radius: `r_ring_out = 28.0` (radial ring thickness `w_ring = 13.0` = `10.16%` of `128` = `1.625 px` at `16×16`).
-   - Verbatim SVG `<path>` (`fill-rule="evenodd"`):
-     `M 80 47 A 28 28 0 1 0 80 103 A 28 28 0 1 0 80 47 Z M 80 60 A 15 15 0 1 1 80 90 A 15 15 0 1 1 80 60 Z`
-
-2. **Primitive 2 — `10 o'clock` Refractive Prism Crescent (`210°` SVG / `300°` clock bearing):**
-   - Clear radial gap outside aperture: `gap = 13.0` (`10.16%` of `128` = `1.625 px` at `16×16`), setting concentric inner arc radius `r_c_in = 41.0` centered at `C_in = (80.0, 75.0)`.
-   - Eccentric outer circle: radius `r_c_out = 45.0` centered at `C_out = (80.0 + 18.0·cos(210°), 75.0 + 18.0·sin(210°)) = (64.41, 66.00)` (`d_shift = 18.0` along `210°`), giving a peak crescent thickness at `210°` of **`22.0` units (`45 + 18 - 41 = 17.2%` of `128` = `2.75 px` at `16×16`)**.
-   - Radial prism cuts: Rays from `C_in = (80.0, 75.0)` at `θ_start = 138°` and `θ_end = 282°` (`144°` angular span centered at `210°`) intersect `C_in` at `r_c_in = 41.0` and intersect `C_out` at `r_ray = d_shift·cos(72°) + sqrt((d_shift·cos(72°))² - (d_shift² - r_c_out²)) = 47.18` (straight radial prism bevel thickness `6.18` units = `0.77 px` at `16×16`):
-     - `P_in_1 = (49.53, 102.43)` -> `P_out_1 = (44.94, 106.57)` (`138°` radial bevel)
-     - `P_in_2 = (88.52, 34.90)` -> `P_out_2 = (89.81, 28.85)` (`282°` radial bevel)
-   - Verbatim SVG `<path>`:
-     `M 49.53 102.43 A 41 41 0 0 1 88.52 34.90 L 89.81 28.85 A 45 45 0 0 0 44.94 106.57 Z`
-
-3. **Tile Container (When Framed):**
-   - Rounded-square tile (`peliprism-mark-tile.svg`): `<rect x="0" y="0" width="128" height="128" rx="28" fill="#0B0F14"/>`.
-   - Full-bleed Lens Studio / maskable square (`Assets/Textures/peliprism_lens_icon_1024.png`): generated from an in-memory `rx="0"` variant (`<rect x="0" y="0" width="128" height="128" rx="0" fill="#0B0F14"/>`).
-   - Combined mark bounding box sits within `x ∈ [19.41, 108.00]`, `y ∈ [21.00, 106.57]` (`>= 19.41` units / `15.2%` minimum margin on all four edges, optically centered within `0.3` units horizontally and `0.2` units vertically).
-
-### 4.2 Minimum Geometric Thresholds (Checked at `16×16 px`)
-
-| Metric | SVG Ratio (`% of 128`) | `16×16 px` Equivalent | Pass Threshold |
-| :--- | :--- | :--- | :--- |
-| Central aperture inner void diameter | `30.0 / 128` (`23.4%`) | `3.75 px` | `>= 22%` (`>= 3.5 px`) |
-| Aperture ring radial thickness | `13.0 / 128` (`10.2%`) | `1.63 px` | `>= 9%` (`>= 1.4 px`) |
-| Aperture-to-crescent clear gap | `13.0 / 128` (`10.2%`) | `1.63 px` | `>= 10%` (`>= 1.5 px`) |
-| Crescent peak thickness (`210°`) | `22.0 / 128` (`17.2%`) | `2.75 px` | `>= 16%` (`>= 2.5 px`) |
-| Safe margin (tiled icon) | `>= 19.41 / 128` (`15.2%`) | `>= 2.43 px` | `>= 10%` (`>= 1.5 px`) |
+### 4.2 `16×16 px` Legibility & Separation Thresholds (`peliprism-icon-16.png`)
+Because `peliprism-mark-tile.svg` scales the `64..448` squircle (`384` units) to `480` units (`×1.25`, leaving `16 px` outer margin in `512`), at `16×16 px` (`÷32` from `512`):
+- Center `(8, 8)` sits inside the unobstructed dark fovea void (`max(R, G, B) <= 75`, strictly darker than the surrounding sapphire ring).
+- Left & right collector arcs sit cleanly inside `[2..13]` with `>= 2 px` outer margin from image edges and `min(R, G, B) >= 165` platinum luminance.
+- Optical sapphire ring sits cleanly between center void and dark gap (`B > R + 15` on left/right ring pixels).
 
 ---
 
@@ -98,17 +85,16 @@ To balance the upper-left `10 o'clock` crescent visually inside the square canva
 2. **Font Sourcing & Deterministic `<path>` Outlining:** Use Python `fontTools` (`TTFont` + `SVGPathPen`) to convert every wordmark glyph into static `<path>` outlines—zero live `<text>` tags may remain in distributed lockup SVGs:
    - Primary font resolution: If `--font-dir` (or `PELIPRISM_FONT_DIR`) contains `NotoSans-Bold.ttf` and `NotoSans-SemiBold.ttf`, extract from those files (`DESIGN_SYSTEM.md` §4.2 primary Latin stack).
    - Verified host fallback: Otherwise extract from `C:\Windows\Fonts\segoeuib.ttf` (`PeliPrism`, Bold `700`) and `C:\Windows\Fonts\seguisb.ttf` (`AR`, SemiBold `600`).
-   - Hard pre-flight failure: If neither font pair exists, exit with code `1` (never fall back silently to Arial or DejaVu).
+   - Hard pre-flight failure: If neither font pair exists, exit with code `1`.
 3. **Canonical `480 × 128` Horizontal Lockup Geometry (`viewBox="0 0 480 128"`):**
-   - **Mark Group (`<g id="brand-mark">`):** Placed at `(x=16, y=16)` with scale `0.75` (`96 × 96` footprint).
-     - `peliprism-lockup-dark.svg`: Unboxed mark (`#F8FAFC` aperture + `#D99B26` crescent) on transparent canvas; `#F8FAFC` wordmark.
-     - `peliprism-lockup-light.svg`: `#0B0F14` `rx="28"` rounded-square badge containing `#F8FAFC` aperture + `#D99B26` crescent on transparent canvas; `#0B0F14` wordmark.
+   - **Mark Group (`<g id="brand-mark">`):** Placed inside `x ∈ [16, 112], y ∈ [16, 112]` (`96 × 96` footprint).
+     - `peliprism-lockup-dark.svg`: Anodized squircle tile (`16..112`) or bare platinum+sapphire symbol (`16..112`) — uses the bare high-contrast platinum + sapphire symbol (`scale 0.28` centered at `(64, 64)`) paired with brushed-platinum `#FFFFFF → #E4E5EC` `PeliPrism | AR` wordmark on transparent canvas (`peliprism-lockup-dark-960.png` on `#0B0F14`).
+     - `peliprism-lockup-light.svg`: Bare anodized-obsidian + deep-sapphire symbol (`scale 0.28` centered at `(64, 64)`) paired with anodized-obsidian `#23252C → #121317` `PeliPrism | AR` wordmark on transparent canvas (`peliprism-lockup-light-960.png` on `#F8FAFC`).
    - **Wordmark Group (`<g id="brand-wordmark">`):**
-     - `PeliPrism`: Bold `700`, cap-scaled to `38 px` height (`~50 pt` font size), tracking `-0.02em`, baseline `y = 78`, starting at `x = 134` (`22 px` gap from mark right edge `112`).
-     - Vertical hairline divider: `<rect x="364" y="45" width="2" height="38" rx="1" fill="#F8FAFC" fill-opacity="0.35"/>` (dark) or `fill="#0B0F14" fill-opacity="0.35"` (light) — stays strictly inside the 3-color palette.
-     - `AR`: SemiBold `600`, cap-scaled to `32 px` height (`~42 pt` font size), tracking `+0.08em`, baseline `y = 78`, starting at `x = 382`.
-   - **Raster Lockup Exports (`960 × 256`):** `peliprism-lockup-dark-960.png` renders on opaque `#0B0F14` canvas; `peliprism-lockup-light-960.png` renders on opaque `#F8FAFC` canvas.
-4. **Minimum Width & `README.md` Embedding:** Horizontal lockups are prohibited below `160 px` width (use the standalone icon mark below `160 px`). In `README.md`, insert this exact markup immediately above `# PeliPrism AR`:
+     - `PeliPrism`: Bold `700`, cap-scaled to `38 px`, tracking `-0.02em`, baseline `y = 83`, starting at `x = 132`.
+     - Vertical hairline divider: `2 px` wide (`y = 47..83`, `rx="1"`), `15 px` after `PeliPrism` end X, `fill-opacity="0.30"`.
+     - `AR`: SemiBold `600`, cap-scaled to `30 px`, tracking `+0.08em`, baseline `y = 83`, starting `17 px` after divider X.
+4. **Minimum Width & `README.md` Embedding:** Horizontal lockups are prohibited below `160 px` width. In `README.md`, insert above `# PeliPrism AR`:
    ```html
    <p align="center">
      <picture>
@@ -122,30 +108,22 @@ To balance the upper-left `10 o'clock` crescent visually inside the square canva
 
 ## 6. Target File Boundary & Architecture
 
-Every file created or modified during implementation is restricted to this exact allowlist:
-
 | Action | Repository-Relative Path (inside `build/peliprism-ar/`) | Purpose |
 | :--- | :--- | :--- |
-| **Create** | `scripts/generate_brand_assets.py` | Deterministic SVG generator + headless Chromium (`msedge.exe` -> `chrome.exe`) & Pillow (`PIL`) rasterizer + pixel/margin/contrast verifier (`--verify-only` flag supported). |
-| **Create** | `devpost/brand/peliprism-mark-tile.svg` | Canonical `128×128` `#0B0F14` `rx="28"` rounded-square mark (`#F8FAFC` aperture + `#D99B26` `10 o'clock` crescent). |
-| **Create** | `devpost/brand/peliprism-mark-dark.svg` | Transparent dark-bg mark (`#F8FAFC` aperture + `#D99B26` crescent, no background `<rect>`). |
-| **Create** | `devpost/brand/peliprism-mark-mono-dark.svg` | Transparent `1`-color monochrome mark (`#0B0F14`, no background `<rect>`). |
-| **Create** | `devpost/brand/peliprism-mark-mono-light.svg` | Transparent `1`-color monochrome mark (`#F8FAFC`, no background `<rect>`). |
-| **Create** | `devpost/brand/peliprism-mark-waveguide.svg` | Additive-safe mark (`#E8EEF2` + `#D99B26`, alpha-transparent canvas with no `<rect>`). |
-| **Create** | `devpost/brand/peliprism-lockup-dark.svg` | Horizontal lockup (`480×128`) for GitHub Dark / dark banners. |
-| **Create** | `devpost/brand/peliprism-lockup-light.svg` | Horizontal lockup (`480×128`) for GitHub Light / Devpost (`#0B0F14` `rx="28"` badge + `#0B0F14` wordmark). |
-| **Create** | `devpost/brand/exports/peliprism-icon-16.png` | `16×16` favicon PNG export (from `peliprism-mark-tile.svg`). |
-| **Create** | `devpost/brand/exports/peliprism-icon-24.png` | `24×24` PNG export. |
-| **Create** | `devpost/brand/exports/peliprism-icon-32.png` | `32×32` PNG export. |
-| **Create** | `devpost/brand/exports/peliprism-icon-48.png` | `48×48` PNG export. |
-| **Create** | `devpost/brand/exports/peliprism-icon-64.png` | `64×64` PNG export. |
-| **Create** | `devpost/brand/exports/peliprism-icon-128.png` | `128×128` PNG export. |
-| **Create** | `devpost/brand/exports/peliprism-icon-256.png` | `256×256` PNG export. |
-| **Create** | `devpost/brand/exports/peliprism-icon-512.png` | `512×512` PNG export. |
-| **Create** | `devpost/brand/exports/peliprism-icon-1024.png` | `1024×1024` PNG export (`rx="28"` tile). |
-| **Create** | `devpost/brand/exports/peliprism-lockup-dark-960.png` | `960×256` PNG lockup on `#0B0F14` canvas. |
-| **Create** | `devpost/brand/exports/peliprism-lockup-light-960.png` | `960×256` PNG lockup on `#F8FAFC` canvas. |
-| **Create** | `Assets/Textures/peliprism_lens_icon_1024.png` | Full-bleed `1024×1024` Lens Studio project/store icon (`rx="0"`, `#0B0F14` canvas). Note: Lens Studio `5.23.2` will auto-create `Assets/Textures/peliprism_lens_icon_1024.png.meta` when opened in-editor. |
+| **Create** | `scripts/generate_brand_assets.py` | Deterministic SVG generator + headless Chromium (`msedge.exe` -> `chrome.exe`) & Pillow (`PIL`) rasterizer + pixel/margin verifier (`--svg-only` & `--verify-only`). |
+| **Create** | `devpost/brand/peliprism-mark-tile.svg` | Canonical `512×512` transparent-corner anodized squircle monolith icon. |
+| **Create** | `devpost/brand/peliprism-mark-stage.svg` | Full-bleed `512×512` dark-stage monolith icon (`#060608 → #19191D`). |
+| **Create** | `devpost/brand/peliprism-mark-dark.svg` | Bare brushed-platinum + optical sapphire symbol on transparent canvas. |
+| **Create** | `devpost/brand/peliprism-mark-light.svg` | Bare anodized-obsidian + optical sapphire symbol on transparent canvas. |
+| **Create** | `devpost/brand/peliprism-mark-mono-dark.svg` | Flat `1`-color `#0B0F14` symbol on transparent canvas. |
+| **Create** | `devpost/brand/peliprism-mark-mono-light.svg` | Flat `1`-color `#F8FAFC` symbol on transparent canvas. |
+| **Create** | `devpost/brand/peliprism-mark-waveguide.svg` | Flat `#E8EEF2` + `#4E94B2` additive-safe symbol on transparent canvas (zero gradients/filters). |
+| **Create** | `devpost/brand/peliprism-lockup-dark.svg` | `480×128` horizontal dark-mode lockup. |
+| **Create** | `devpost/brand/peliprism-lockup-light.svg` | `480×128` horizontal light-mode lockup. |
+| **Create** | `devpost/brand/exports/peliprism-icon-{16,24,32,48,64,128,256,512,1024}.png` | Transparent-corner squircle PNG exports across all 9 icon sizes. |
+| **Create** | `devpost/brand/exports/peliprism-lockup-dark-960.png` | `960×256` dark-mode lockup PNG on `#0B0F14`. |
+| **Create** | `devpost/brand/exports/peliprism-lockup-light-960.png` | `960×256` light-mode lockup PNG on `#F8FAFC`. |
+| **Create** | `Assets/Textures/peliprism_lens_icon_1024.png` | Full-bleed `1024×1024` Lens Studio project/store icon (from `peliprism-mark-stage.svg`). |
 | **Modify** | `README.md` | Insert `<picture>` theme-aware `PeliPrism AR` lockup banner immediately above `# PeliPrism AR`. |
 | **Modify** | `docs/02-design/DESIGN_SYSTEM.md` | Append `### 3.4 Brand & Repository Identity Tokens (Non-Runtime)` preserving existing `§3.3` unchanged. |
 
@@ -153,47 +131,16 @@ Every file created or modified during implementation is restricted to this exact
 
 ## 7. Alternatives Considered
 
-1. **Literal Optical Scale (`5.1:1` outer-to-inner radius ratio, `5.6%` stroke):** Rejected because at `16×16 px` the inner aperture drops to `~3 px` outer diameter and `0.39 px` stroke, collapsing the central hole.
-2. **Unboxed `#D99B26` Amber Crescent on Light Mode (`#F8FAFC` / `#FFFFFF`):** Rejected because `#D99B26` against `#F8FAFC` gives `2.32:1` contrast, failing WCAG 2.2 SC 1.4.11 (`>= 3.0:1`). Using the `#0B0F14` rounded-square badge on light lockups raises accent contrast to `7.93:1` with zero extra colors.
-3. **Symmetric `12 o'clock` or `3 o'clock` Crescent:** Rejected because `12 o'clock` overlaps semantically with the `CMP-03` `TRACKING_PAUSED` fail-safe glyph, and a symmetric `C`-arc reads like a generic spinner. Anchoring at `10 o'clock` (`210°` SVG / `300°` clock bearing) ties directly to the primary `cabinet_01` demo hazard.
-4. **Adding `sharp`, `playwright`, or `puppeteer` to `package.json`:** Rejected to avoid modifying CI (`ci.yml`) or introducing native binary install failures when Windows host already provides Python `3.13` + `Pillow 12.2` + `NumPy` + `fontTools` + headless `msedge.exe` / `chrome.exe`.
-5. **Storing Assets in `assets/brand/`:** Rejected because Windows NTFS treats `assets/` as Lens Studio's `Assets/` folder, polluting `.esproj` asset indexing.
+1. **Asymmetric `10 o'clock` Yellow / Cerulean Crescent:** Rejected after visual review because off-axis asymmetry lacked architectural calm and read as agitated/lopsided compared to the portfolio's centered monolith grammar (`Mudra`, `Margdarshak`, `Talos`, `GallaVani`).
+2. **Flat Chalk-White + Rounded Rectangle (`rx="28"`):** Rejected because flat surfaces lacked the precision hardware depth (anodized superellipse gradient, specular rim bevel, brushed platinum) established in `Mudra` and `Margdarshak`.
+3. **Adding `sharp`, `playwright`, or `puppeteer` to `package.json`:** Rejected to avoid modifying CI (`ci.yml`) when Windows provides Python `3.13` + `Pillow 12.2` + `NumPy` + `fontTools` + headless `msedge.exe` / `chrome.exe`.
+4. **Storing Assets in `assets/brand/`:** Rejected due to Windows NTFS case-insensitive collision with Lens Studio's `Assets/` folder.
 
 ---
 
-## 8. Risks, Mitigations & Verification Plan
+## 8. Verification & Phased Execution
 
-### 8.1 Identified Risks & Mitigations
-- **Risk 1 — Font Metric Drift or Missing Font:** Mitigated by `fontTools` `<path>` glyph outlining in `scripts/generate_brand_assets.py` (with hard exit code `1` if neither `NotoSans` nor `segoeuib.ttf` / `seguisb.ttf` exists) and visual inspection of `peliprism-lockup-{dark,light}-960.png`.
-- **Risk 2 — Chromium Headless Minimum Viewport / White Background:** Mitigated by wrapping each SVG in an HTML page sized explicitly to `1024×1024` (icons) or `960×256` (lockups) with `html,body{margin:0;background:transparent;}`, launching `msedge.exe` (fallback `chrome.exe`) with `--headless=new --disable-gpu --default-background-color=00000000 --window-size=1280,1280 --force-device-scale-factor=1 --screenshot=...`, cropping to exact target box `(0, 0, W, H)` in `Pillow`, and downsampling icons via `Image.Resampling.LANCZOS`.
-- **Risk 3 — Sub-pixel Bleed Between Aperture and Crescent at `16 px`:** Mitigated by `13.0`-unit (`1.625 px`) gap and automated pixel sampling at `(10.00, 9.375)` optical center.
-- **Risk 4 — Accidental Regression of Core Tests / TypeScript / ESLint:** Mitigated by keeping `Assets/Scripts/Core/` untouched and running `npx vitest run`, `npm run typecheck`, and `npm run lint` after final integration.
-
-### 8.2 Verification Acceptance Criteria
-1. **SVG Structural Checks:** Valid XML, `<= 2` primitives inside `<g id="brand-mark">`, zero `<image>` or external `<link>` tags, zero live `<text>` tags in lockup SVGs, and strict hex allowlist (`#0B0F14`, `#F8FAFC`, `#D99B26`, `#E8EEF2`).
-2. **Raster Pixel Checks (`16..1024 px`, `960×256`, & `Assets/Textures/peliprism_lens_icon_1024.png`):**
-   - Exact image dimensions match target size (`N×N` for icons, `960×256` for lockups).
-   - At `16×16 px` (scaled optical center `(10.00, 9.375)`): central void pixel `(10, 9)` matches `#0B0F14` (RGB Euclidean distance `<= 35`), aperture ring sample `(12, 9)` (`r ≈ 2.69 px` from optical center) matches `#F8FAFC` (`<= 45`), clear-gap sample `(6, 7)` (`r ≈ 4.31 px` along `210°`) matches `#0B0F14` (`<= 35`), and crescent peak sample `(4, 6)` (`r ≈ 6.50 px` along `210°`) matches `#D99B26` (`<= 45`).
-   - Non-background icon margin `>= 10%` on `peliprism-icon-{16..1024}.png` (`>= 1.5 px` at `16×16`) and on `Assets/Textures/peliprism_lens_icon_1024.png` (`>= 102 px` margin from edge to mark pixels, with `(0, 0)` corner pixel equal to `#0B0F14` alpha `255` confirming `rx="0"` full-bleed).
-   - `peliprism-icon-{16..1024}.png` outer corner `(0, 0)` has `alpha <= 8` (confirming `rx="28"` transparent corners under Lanczos resampling).
-3. **Visual Inspection Gate:** Read rendered PNGs (`16`, `64`, `512`, `1024`, `peliprism_lens_icon_1024.png`, and `960×256` dark/light lockups) via `read_file` to confirm clean anti-aliasing, balanced centering, crisp radial prism tips, and legible typography.
-4. **Repo Regression Gate:** `npx vitest run` (`24/24` pass), `npm run typecheck`, and `npm run lint` pass cleanly in `build/peliprism-ar`.
-
----
-
-## 9. Phased Execution & Actionable Steps
-
-Execute one phase per atomic task in `/ralph-loop`:
-
-1. **Phase 1 — Generator Script & SVG Masters:**
-   - Create `scripts/generate_brand_assets.py` implementing exact parametric SVG generation (`§4.1`), `fontTools` `<path>` glyph extraction (`§5.2`), headless Edge/Chrome + Pillow rasterization (`§8.1`), and `--verify-only` checks (`§8.2`).
-   - Run `python scripts/generate_brand_assets.py --svg-only` and verify all 7 SVG files in `devpost/brand/` pass `§8.2` Item 1.
-2. **Phase 2 — Raster PNG Exports & Legibility Verification:**
-   - Run `python scripts/generate_brand_assets.py` to export all 9 icon PNGs (`16..1024`) and both `960×256` lockup PNGs in `devpost/brand/exports/`.
-   - Pass all `§8.2` Item 2 pixel assertions and visually inspect rendered PNGs (`§8.2` Item 3).
-3. **Phase 3 — Lens Studio `1024×1024` Icon Export:**
-   - Export and verify `Assets/Textures/peliprism_lens_icon_1024.png` (`rx="0"` full-bleed `#0B0F14` background, `1024×1024` PNG, opaque `(0,0)` corner, `>= 102 px` mark margin).
-4. **Phase 4 — Documentation Integration & Repo Regression Gate:**
-   - Insert `<picture>` lockup markup (`§5.4`) into `README.md` above `# PeliPrism AR`.
-   - Append `### 3.4 Brand & Repository Identity Tokens (Non-Runtime)` into `docs/02-design/DESIGN_SYSTEM.md` after line 78 (`§3.3`).
-   - Run `python scripts/generate_brand_assets.py --verify-only`, `npx vitest run`, `npm run typecheck`, and `npm run lint`.
+1. **SVG Structural Gate:** Valid XML, `3` primitives inside `<g id="brand-mark">`, zero `<text>`, `<image>`, or `<link>` tags, and zero gradients/filters in `peliprism-mark-waveguide.svg`.
+2. **Raster Pixel Gate:** Exact dimensions for all 9 icon sizes + `960×256` lockups + `1024×1024` Lens icon; `16×16` transparent outer corners (`alpha <= 8`), dark foveal center `(8, 8)` (`min(RGB) <= 45`), sapphire ring hue separation, and `>= 10%` Lens icon margin.
+3. **Visual Inspection Gate:** Visually inspect `peliprism-icon-512.png`, `peliprism_lens_icon_1024.png`, and `peliprism-lockup-{dark,light}-960.png` via `read_file`.
+4. **Repo Regression Gate:** `python scripts/generate_brand_assets.py --verify-only`, `npx vitest run` (`24/24`), `npm run typecheck`, and `npm run lint`.

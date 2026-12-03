@@ -24,6 +24,8 @@ peliprism-ar/
 ├── api/
 │   └── openapi.yaml                           # OpenAPI 3.1.0 spec for optional v1 Clinic Companion REST API (API-05..API-08, port 8787)
 ├── devpost/
+│   ├── brand/                                 # Canonical Monolith Optical Aperture SVGs (tile/stage/dark/light/mono/waveguide/lockups)
+│   │   └── exports/                           # 9 PNG icon sizes (16..1024 px) + 960x256 dark/light lockup PNGs
 │   └── design-brief.md                        # Mandatory Learn AR with SPECS plan-lens brief (status: approved, 6 LEAF Done Criteria)
 ├── Assets/                                    # Lens Studio 5.23.2 runtime assets (scaffolded for Phase 1–4 implementation)
 │   ├── Audio/.gitkeep                         # Bundled /build-sfx audio clips (wood-tap caution, double-pulse urgent, pause chime)
@@ -33,11 +35,16 @@ peliprism-ar/
 │   │   ├── Ports/.gitkeep                     # Thin hexagonal interfaces (PeliPrismPorts.ts: API-01..API-04)
 │   │   ├── Adapters/.gitkeep                  # Lens Studio 5.23.2 / SIK / Audio / WorldQuery / Orchestrator adapters
 │   │   └── StandIn/.gitkeep                   # 1:1 cm TunnelCourseStandIn (-Z forward) & toggleable RP TunnelMaskOverlay
-│   └── Tests/.gitkeep                         # 6 strictly awaited Snap LEAF scenarios (PeliPrismLeafTests.ts + LeafIndex.ts)
+│   ├── Tests/.gitkeep                         # 6 strictly awaited Snap LEAF scenarios (PeliPrismLeafTests.ts + LeafIndex.ts)
+│   └── Textures/
+│       └── peliprism_lens_icon_1024.png       # Full-bleed 1024x1024 Monolith Optical Aperture Lens Studio project/store icon
 ├── Packages/.gitkeep                          # Locked SpectaclesInteractionKit (SIK) & Leaf.lspkg manifests
 ├── tests/
 │   └── core/.gitkeep                          # 24 Vitest 5.1.2 core & 500-seed SO(3) tests (strictly outside Assets/)
-├── scripts/.gitkeep                           # Local automation & guard scripts (Phase 0–6)
+├── scripts/
+│   ├── .gitkeep                               # Local automation & guard scripts (Phase 0–6)
+│   ├── generate-audio-cues.mjs                # Procedural WAV audio cue generator
+│   └── generate_brand_assets.py               # Deterministic brand SVG generator, headless Chromium/PIL rasterizer & pixel/margin verifier
 ├── infra/.gitkeep                             # Optional v1 GCP asia-south1 Terraform/Pulumi IaC (Phase post-MVP)
 └── docs/
     ├── 00-overview/
@@ -57,6 +64,7 @@ peliprism-ar/
     │   └── COMPETITIVE_ANALYSIS.md            # Peli prisms, eSight, IrisVision, OrCam, Seeing AI, Round 1 Footlight & defensible moat
     ├── 02-design/
     │   ├── DESIGN_SYSTEM.md                   # Additive waveguide physics, luminance caps, colorblind/tritanopia dual-coding, <=1.8 Hz motion
+    │   ├── BRAND_LOGO_SPEC.md                 # Monolith Optical Aperture brand mark, parametric 512x512 SVG geometry, lockups & export spec
     │   ├── UI_SPEC.md                         # ASCII wireframes & state specs for States 0/1A/1B/2/3, SIK pill, Tunnel Mask & disclaimer
     │   ├── ACCESSIBILITY.md                   # WCAG 2.2 AA, SC 2.3.1 seizure cap, RP photophobia, tremor-safe 5.5 cm targets, RPwD/GIGW
     │   └── LOCALIZATION.md                    # en-IN/hi/mr/ta/te/bn audio-first prompts, /specs-asr, Bhashini/IndicTrans2 & Noto Indic
@@ -125,6 +133,8 @@ peliprism-ar/
 | What are the exact pure functions in `Core/` and the hexagonal Port interfaces? | [`docs/03-engineering/ARCHITECTURE.md`](./docs/03-engineering/ARCHITECTURE.md) & [`docs/03-engineering/CODING_STANDARDS.md`](./docs/03-engineering/CODING_STANDARDS.md) |
 | What are all 24 Vitest tests and 6 strictly awaited LEAF scenarios (and the un-awaited promise guard)? | [`docs/03-engineering/TESTING.md`](./docs/03-engineering/TESTING.md) |
 | What are the RP photophobia luminance caps, seizure `<= 1.8 Hz` rule, and tritanopia dual-coding tokens? | [`docs/02-design/DESIGN_SYSTEM.md`](./docs/02-design/DESIGN_SYSTEM.md) & [`docs/02-design/ACCESSIBILITY.md`](./docs/02-design/ACCESSIBILITY.md) |
+| Where is the Monolith Optical Aperture brand mark spec (`512×512` geometry, lockups, WCAG contrast)? | [`docs/02-design/BRAND_LOGO_SPEC.md`](./docs/02-design/BRAND_LOGO_SPEC.md) & [`docs/02-design/DESIGN_SYSTEM.md`](./docs/02-design/DESIGN_SYSTEM.md) |
+| Where are the brand SVGs & PNG exports (`16..1024 px`), Lens Studio icon, and brand asset generator/verifier? | [`devpost/brand/`](./devpost/brand/), [`Assets/Textures/peliprism_lens_icon_1024.png`](./Assets/Textures/peliprism_lens_icon_1024.png) & [`scripts/generate_brand_assets.py`](./scripts/generate_brand_assets.py) |
 | What are the FDA (`21 CFR 886.5540`/`886.5900`), CDSCO (`MDSW/01/2026`), ISO 14971 (`H1`–`H8`), and IRB rules? | [`docs/06-security-compliance/MEDICAL_DEVICE.md`](./docs/06-security-compliance/MEDICAL_DEVICE.md) & [`COMPLIANCE.md`](./docs/06-security-compliance/COMPLIANCE.md) |
 | How does DPDP Act 2023 / Rules 2025 (including `< 18` RP adolescent consent) and zero bystander capture work? | [`docs/06-security-compliance/PRIVACY.md`](./docs/06-security-compliance/PRIVACY.md) |
 | What is the exact `< 3:00` YouTube video shot list, Dec 3 Live Review plan, and 24 Judge Q&As? | [`docs/00-overview/PITCH.md`](./docs/00-overview/PITCH.md) & [`docs/00-overview/HACKATHON_PLAN.md`](./docs/00-overview/HACKATHON_PLAN.md) |

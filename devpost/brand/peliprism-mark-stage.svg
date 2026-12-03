@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <radialGradient id="pp-stage" cx="256" cy="210" r="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19191d"/>
+      <stop offset="60%" stop-color="#0d0d10"/>
+      <stop offset="100%" stop-color="#060608"/>
+    </radialGradient>
+    <linearGradient id="pp-bg" x1="120" y1="64" x2="392" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#292930"/>
+      <stop offset="48%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+    <linearGradient id="pp-rim" x1="256" y1="64" x2="256" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="pp-well" cx="256" cy="176" r="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.075"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.01"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
+    </radialGradient>
+    <filter id="pp-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="7" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0" in="noise" result="softNoise"/>
+      <feComposite in="softNoise" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <clipPath id="pp-clip">
+      <path d="M256 64C389.7 64 448 122.3 448 256C448 389.7 389.7 448 256 448C122.3 448 64 389.7 64 256C64 122.3 122.3 64 256 64Z"/>
+    </clipPath>
+    <linearGradient id="pp-wings" x1="140" y1="120" x2="372" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E4E4E9"/>
+      <stop offset="100%" stop-color="#9E9EA9"/>
+    </linearGradient>
+    <linearGradient id="pp-wings-rim" x1="256" y1="110" x2="256" y2="402" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#9EA1AB" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="pp-optics" x1="210" y1="190" x2="302" y2="322" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#88C8E3"/>
+      <stop offset="45%" stop-color="#4B92B0"/>
+      <stop offset="100%" stop-color="#255A73"/>
+    </linearGradient>
+    <linearGradient id="pp-optics-rim" x1="256" y1="190" x2="256" y2="322" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#5299B8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F2D3D" stop-opacity="0.40"/>
+    </linearGradient>
+    <radialGradient id="pp-glow" cx="256" cy="256" r="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5299B8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#5299B8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#pp-stage)" />
+  <g id="monolith-vessel">
+    <path d="M256 64C389.7 64 448 122.3 448 256C448 389.7 389.7 448 256 448C122.3 448 64 389.7 64 256C64 122.3 122.3 64 256 64Z" fill="url(#pp-bg)" />
+    <g clip-path="url(#pp-clip)">
+      <rect x="64" y="64" width="384" height="384" fill="url(#pp-well)" />
+      <rect x="64" y="64" width="384" height="384" fill="#ffffff" filter="url(#pp-grain)" />
+      <circle cx="256" cy="256" r="102" fill="url(#pp-glow)" />
+    </g>
+    <path d="M256 88C372.6 88 424 139.4 424 256C424 372.6 372.6 424 256 424C139.4 424 88 372.6 88 256C88 139.4 139.4 88 256 88Z" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3" />
+    <path d="M256 67C387.5 67 445 124.5 445 256C445 387.5 387.5 445 256 445C124.5 445 67 387.5 67 256C67 124.5 124.5 67 256 67Z" stroke="url(#pp-rim)" stroke-width="5" />
+  </g>
+  <g id="brand-mark">
+    <path d="M 183.79 341.61 A 112.0 112.0 0 0 1 183.79 170.39 A 4.2 4.2 0 0 0 184.46 164.43 L 171.16 147.41 A 4.2 4.2 0 0 0 165.31 146.74 A 142.0 142.0 0 0 0 165.31 365.26 A 4.2 4.2 0 0 0 171.16 364.59 L 184.46 347.57 A 4.2 4.2 0 0 0 183.79 341.61 Z" fill="url(#pp-wings)" stroke="url(#pp-wings-rim)" stroke-width="1.3" stroke-linejoin="round" />
+    <path d="M 328.21 170.39 A 112.0 112.0 0 0 1 328.21 341.61 A 4.2 4.2 0 0 0 327.54 347.57 L 340.84 364.59 A 4.2 4.2 0 0 0 346.69 365.26 A 142.0 142.0 0 0 0 346.69 146.74 A 4.2 4.2 0 0 0 340.84 147.41 L 327.54 164.43 A 4.2 4.2 0 0 0 328.21 170.39 Z" fill="url(#pp-wings)" stroke="url(#pp-wings-rim)" stroke-width="1.3" stroke-linejoin="round" />
+    <path d="M 256 190 A 66 66 0 1 0 256 322 A 66 66 0 1 0 256 190 Z M 256 224 A 32 32 0 1 1 256 288 A 32 32 0 1 1 256 224 Z" fill="url(#pp-optics)" fill-rule="evenodd" stroke="url(#pp-optics-rim)" stroke-width="1.4" />
+  </g>
+</svg>

@@ -13,7 +13,7 @@ metaInfo:
     []
   tags:
     []
-  lensName: SpecsBaseTemplate
+  lensName: PeliPrism AR
   lensDescriptors:
     - AI_MUTATED
   lensApplicableContext:
@@ -26,7 +26,7 @@ metaInfo:
   lensClientCompatibilities:
     - Spectacles
   platformBundlesEnabled: false
-  iconHash: ""
+  iconHash: 875b4deffe092d151536140427e68bdc
   videoPreviewHash: ""
   fromTemplateName: Specs Base Template
   fromTemplateUrl: Lens Studio 5.23.2.26081320
